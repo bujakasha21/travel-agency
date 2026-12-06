@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { SlidersHorizontal, X } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -58,14 +58,35 @@ function Chip({ active, onClick, children, role = "checkbox" }: { active: boolea
   );
 }
 
+function PriceFilter({ min, max, facets, update }: { min: number; max: number; facets: Facets; update: (p: Partial<TripFilterState>) => void }) {
+  const t = useTranslations("trips");
+  const format = usePriceFormatter();
+  // slider mijenja lokalno, URL tek kad korisnik pusti
+  const [range, setRange] = useState<[number, number]>([min, max]);
+  return (
+    <fieldset>
+      <legend className="mb-1 text-sm font-semibold text-navy-900">{t("price")}</legend>
+      <p className="mb-3 text-sm text-muted-foreground" aria-live="polite">
+        {t("priceRange", { min: format(range[0]), max: format(range[1]) })}
+      </p>
+      <Slider
+        min={facets.minPrice}
+        max={facets.maxPrice}
+        step={10}
+        value={range}
+        onValueChange={(v) => setRange([v[0], v[1]])}
+        onValueCommit={(v) => update({ min: v[0], max: v[1] })}
+        aria-label={t("price")}
+        className="py-2"
+      />
+    </fieldset>
+  );
+}
+
 function Filters({ state, facets, update }: { state: TripFilterState; facets: Facets; update: (p: Partial<TripFilterState>) => void }) {
   const t = useTranslations("trips");
   const tm = useTranslations("months");
   const tcat = useTranslations("categories");
-  const format = usePriceFormatter();
-  // slider mijenja lokalno, URL tek kad korisnik pusti
-  const [range, setRange] = useState<[number, number]>([state.min, state.max]);
-  useEffect(() => setRange([state.min, state.max]), [state.min, state.max]);
 
   return (
     <div className="grid gap-7">
@@ -97,22 +118,8 @@ function Filters({ state, facets, update }: { state: TripFilterState; facets: Fa
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend className="mb-1 text-sm font-semibold text-navy-900">{t("price")}</legend>
-        <p className="mb-3 text-sm text-muted-foreground" aria-live="polite">
-          {t("priceRange", { min: format(range[0]), max: format(range[1]) })}
-        </p>
-        <Slider
-          min={facets.minPrice}
-          max={facets.maxPrice}
-          step={10}
-          value={range}
-          onValueChange={(v) => setRange([v[0], v[1]])}
-          onValueCommit={(v) => update({ min: v[0], max: v[1] })}
-          aria-label={t("price")}
-          className="py-2"
-        />
-      </fieldset>
+      {/* key: kad se URL promijeni (npr. "Očisti filtere"), slider kreće od nove vrijednosti */}
+      <PriceFilter key={`${state.min}-${state.max}`} min={state.min} max={state.max} facets={facets} update={update} />
 
       <fieldset>
         <legend className="mb-2 text-sm font-semibold text-navy-900">{t("duration")}</legend>

@@ -90,8 +90,11 @@ export function Counter({
         aria-valuemin={min}
         aria-valuemax={max}
         onKeyDown={(e) => {
-          if (e.key === "ArrowUp" || e.key === "ArrowRight") (e.preventDefault(), set(value + 1));
-          if (e.key === "ArrowDown" || e.key === "ArrowLeft") (e.preventDefault(), set(value - 1));
+          const step = e.key === "ArrowUp" || e.key === "ArrowRight" ? 1 : e.key === "ArrowDown" || e.key === "ArrowLeft" ? -1 : 0;
+          if (step) {
+            e.preventDefault();
+            set(value + step);
+          }
         }}
         className="flex items-center gap-1 rounded-xl"
       >
