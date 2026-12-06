@@ -1,0 +1,73 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { notFound } from "next/navigation";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+import { site } from "@/lib/site";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
+import { DemoBanner } from "@/components/layout/demo-banner";
+import { CookieBanner } from "@/components/layout/cookie-banner";
+import { CurrencyProvider } from "@/components/providers/currency-provider";
+import { Toaster } from "@/components/ui/sonner";
+
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-jakarta",
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export const viewport: Viewport = { themeColor: "#0f1e3d", width: "device-width", initialScale: 1 };
+
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: `${t("siteName")} — ${t("tagline")}`, template: `%s | ${t("siteName")}` },
+    description: t("defaultDescription"),
+    applicationName: site.name,
+    openGraph: { siteName: site.name, type: "website", locale },
+    robots: site.demoData ? { index: false, follow: false } : undefined,
+  };
+}
+
+export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "common" });
+
+  return (
+    <html lang={locale} className={`${inter.variable} ${jakarta.variable}`}>
+      <body className="flex min-h-dvh flex-col">
+        <NextIntlClientProvider>
+          <CurrencyProvider>
+            <a
+              href="#main"
+              className="sr-only z-[60] rounded-xl bg-navy-900 px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+            >
+              {t("skipToContent")}
+            </a>
+            <DemoBanner />
+            <Header />
+            <main id="main" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
+            <Footer />
+            <CookieBanner />
+            <Toaster position="top-center" />
+          </CurrencyProvider>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

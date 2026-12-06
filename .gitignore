@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+!.env.example
+
+# upiti iz formi u demo režimu (bez Resend ključa)
+data/inquiries.json
+/test-results
+/playwright-report

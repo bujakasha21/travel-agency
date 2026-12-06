@@ -1,26 +1,181 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Biss Tours — dizajn tokeni.
+ * Neutralna topla osnova, tamnoplava za tekst, Biss crvena SAMO za glavne akcije i oznake.
+ * Zelena = "Polazak potvrđen", narandžasta = "Još X mjesta".
+ * Svi parovi tekst/pozadina provjereni na WCAG AA (4.5:1 za tekst).
+ */
+@theme {
+  /* Brend */
+  --color-navy-950: #0a1530;
+  --color-navy-900: #0f1e3d; /* glavni tekst */
+  --color-navy-800: #1b2c52;
+  --color-navy-700: #2a3d66;
+  --color-navy-600: #475a82;
+  --color-navy-100: #e6eaf2;
+  --color-navy-50: #f2f4f9;
+
+  --color-biss-700: #a3141c;
+  --color-biss-600: #c41e26; /* Biss crvena (dugmad, oznake) — 5.6:1 na bijeloj */
+  --color-biss-500: #d7262e;
+  --color-biss-100: #fde5e6;
+  --color-biss-50: #fff3f3;
+
+  --color-sand-50: #faf8f5; /* pozadina stranice */
+  --color-sand-100: #f3efe8;
+  --color-sand-200: #e7e1d6;
+
+  /* Statusi */
+  --color-ok-700: #15703a;
+  --color-ok-100: #dcf3e4;
+  --color-warn-700: #b24a07;
+  --color-warn-100: #fdebd8;
+  --color-sold-700: #5b6475;
+  --color-sold-100: #eceef2;
+
+  /* Tipografija */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Sjene (blage) */
+  --shadow-card: 0 1px 2px rgb(15 30 61 / 0.04), 0 4px 16px rgb(15 30 61 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(15 30 61 / 0.06), 0 12px 32px rgb(15 30 61 / 0.12);
+
+  --animate-fade-up: fade-up 0.5s ease-out both;
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* shadcn varijable mapirane na Biss paletu (samo svijetla tema u draftu) */
+:root {
+  --background: #faf8f5;
+  --foreground: #0f1e3d;
+  --card: #ffffff;
+  --card-foreground: #0f1e3d;
+  --popover: #ffffff;
+  --popover-foreground: #0f1e3d;
+  --primary: #c41e26;
+  --primary-foreground: #ffffff;
+  --secondary: #e6eaf2;
+  --secondary-foreground: #0f1e3d;
+  --muted: #f3efe8;
+  --muted-foreground: #4f5d78; /* 6.3:1 na bijeloj */
+  --accent: #f2f4f9;
+  --accent-foreground: #0f1e3d;
+  --destructive: #b3261e;
+  --border: #e3ddd2;
+  --input: #d6cfc2;
+  --ring: #1b2c52;
+  --radius: 0.75rem; /* 12px; xl = 14.4, 2xl = 19 */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight text-navy-900;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Jasno vidljiv fokus za tastaturu */
+  :focus-visible {
+    outline: 3px solid var(--color-navy-800);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-biss-600);
+}
+
+/* Leaflet: mapa ispod sticky headera i sheetova */
+.leaflet-container {
+  z-index: 0;
+  font-family: var(--font-sans);
 }
