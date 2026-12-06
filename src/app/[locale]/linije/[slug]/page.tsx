@@ -195,7 +195,7 @@ export default async function LinePage({ params }: PageProps<"/[locale]/linije/[
             )}
           </div>
 
-          <section id="rezervacija" aria-labelledby="booking" className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
+          <section id="rezervacija" aria-labelledby="booking" className="scroll-mt-24 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:rounded-3xl">
             <div className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-border/60 sm:p-6">
               <h2 id="booking" className="text-2xl font-bold">
                 {t("booking")}

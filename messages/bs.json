@@ -373,7 +373,9 @@
     "notePlaceholder": "Npr. želimo sjediti zajedno, alergije, posebni zahtjevi…",
     "submit": "Pošalji rezervaciju",
     "soldout": "rasprodato",
-    "atLeastOne": "Dodajte barem jednog putnika."
+    "atLeastOne": "Dodajte barem jednog putnika.",
+    "total": "Ukupno",
+    "overCapacity": "{count, plural, one {Slobodno je još samo # mjesto.} few {Slobodna su još samo # mjesta.} other {Slobodno je još samo # mjesta.}} Za veću grupu nas pozovite."
   },
   "forms": {
     "name": "Ime i prezime",
