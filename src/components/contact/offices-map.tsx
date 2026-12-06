@@ -7,7 +7,7 @@ export type MapOffice = { id: string; city: string; address: string; coords: [nu
 
 export default function OfficesMap({ offices, label }: { offices: MapOffice[]; label: string }) {
   return (
-    <div role="region" aria-label={label} className="h-72 overflow-hidden rounded-2xl ring-1 ring-border sm:h-96">
+    <div role="region" aria-label={label} className="h-72 overflow-hidden rounded-lg ring-1 ring-border sm:h-96">
       <MapContainer bounds={offices.map((o) => o.coords)} boundsOptions={{ padding: [60, 60] }} scrollWheelZoom={false} className="size-full">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

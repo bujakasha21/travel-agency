@@ -2,21 +2,15 @@
 
 import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowLeftRight, Bus, Compass, Search } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Bus, Compass, Search } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
-import { NativeSelect } from "@/components/forms/native-select";
-import { todayISO } from "@/lib/schedule";
 import { usePriceFormatter } from "@/components/providers/currency-provider";
+import { RouteForm, routeQueryToParams } from "@/components/search/route-form";
 import { cn } from "@/lib/utils";
 
 /**
- * Pretraga na početnoj: "Autobuska karta" → /linije?od=&do=&datum=, "Putovanje" → /putovanja?q=&mjesec=&max=
- * Polja Od/Do imaju prijedloge (datalist) iz svih stanica.
+ * Pretraga na vrhu početne, kao šalter: jezičci "Autobuska karta" / "Putovanje" zakačeni za bijelu kartu.
+ * Karta → /linije?od=&do=&datum=&povratak=&putnika=, Putovanje → /putovanja?q=&mjesec=&max=
  */
 export function SearchTabs({ places, months, className }: { places: string[]; months: number[]; className?: string }) {
   const t = useTranslations("search");
@@ -24,20 +18,12 @@ export function SearchTabs({ places, months, className }: { places: string[]; mo
   const router = useRouter();
   const formatPrice = usePriceFormatter();
   const id = useId();
-  const [from, setFrom] = useState("Sarajevo");
-  const [to, setTo] = useState("");
-  const [date, setDate] = useState("");
-  const [returnTrip, setReturnTrip] = useState(false);
+  const [tab, setTab] = useState<"ticket" | "trip">("ticket");
 
-  const submitTicket = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = new URLSearchParams();
-    if (from.trim()) q.set("od", from.trim());
-    if (to.trim()) q.set("do", to.trim());
-    if (date) q.set("datum", date);
-    if (returnTrip) q.set("povratna", "1");
-    router.push(`/linije?${q}#rezultati`);
-  };
+  const tabs = [
+    { key: "ticket" as const, label: t("tabTicket"), Icon: Bus },
+    { key: "trip" as const, label: t("tabTrip"), Icon: Compass },
+  ];
 
   const submitTrip = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -47,100 +33,91 @@ export function SearchTabs({ places, months, className }: { places: string[]; mo
     router.push(`/putovanja?${q}`);
   };
 
+  const cell = "relative flex min-w-0 flex-col justify-center px-4 py-2.5 focus-within:bg-sand-50";
+  const label = "font-mono text-[0.7rem] font-medium tracking-wide text-muted-foreground uppercase";
+  const field = "h-9 w-full min-w-0 appearance-none bg-transparent text-lg font-semibold text-navy-900 outline-none placeholder:font-normal placeholder:text-navy-600/70";
+
   return (
-    <div className={cn("rounded-2xl bg-white p-2 shadow-lift ring-1 ring-black/5 sm:p-3", className)}>
-      <Tabs defaultValue="ticket">
-        <TabsList className="w-full sm:w-auto" aria-label={t("searchLabel")}>
-          <TabsTrigger value="ticket" className="gap-2 px-4">
-            <Bus className="size-4" aria-hidden="true" />
-            {t("tabTicket")}
-          </TabsTrigger>
-          <TabsTrigger value="trip" className="gap-2 px-4">
-            <Compass className="size-4" aria-hidden="true" />
-            {t("tabTrip")}
-          </TabsTrigger>
-        </TabsList>
+    <div className={className}>
+      <div role="tablist" aria-label={t("searchLabel")} className="flex gap-1">
+        {tabs.map(({ key, label: l, Icon }) => (
+          <button
+            key={key}
+            id={`${id}-tab-${key}`}
+            type="button"
+            role="tab"
+            aria-selected={tab === key}
+            aria-controls={`${id}-panel-${key}`}
+            onClick={() => setTab(key)}
+            className={cn(
+              "inline-flex min-h-11 items-center gap-2 rounded-t-md px-4 text-sm font-semibold transition-colors",
+              tab === key ? "bg-white text-navy-900" : "text-white hover:bg-white/10",
+            )}
+          >
+            <Icon className="size-4" aria-hidden="true" />
+            {l}
+          </button>
+        ))}
+      </div>
 
-        <TabsContent value="ticket" className="p-2 sm:p-3">
-          <form onSubmit={submitTicket} className="grid gap-3 md:grid-cols-[1fr_auto_1fr_11rem_auto] md:items-end">
-            <datalist id={`${id}-places`}>
-              {places.map((p) => (
-                <option key={p} value={p} />
+      <div id={`${id}-panel-ticket`} role="tabpanel" aria-labelledby={`${id}-tab-ticket`} hidden={tab !== "ticket"}>
+        <RouteForm
+          places={places}
+          initial={{ from: "Sarajevo" }}
+          onSearch={(v) => router.push(`/linije?${routeQueryToParams(v)}#rezultati`)}
+          className="rounded-tl-none shadow-lift"
+        />
+      </div>
+
+      <div id={`${id}-panel-trip`} role="tabpanel" aria-labelledby={`${id}-tab-trip`} hidden={tab !== "trip"}>
+        <form
+          role="search"
+          onSubmit={submitTrip}
+          className="grid grid-cols-2 divide-sand-200 overflow-hidden rounded-lg rounded-tl-none bg-white shadow-lift ring-1 ring-navy-950/10 max-lg:[&>*]:border-b max-lg:[&>*]:border-sand-200 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] lg:divide-x"
+        >
+          <div className={cn(cell, "col-span-2 lg:col-span-1")}>
+            <label htmlFor={`${id}-q`} className={label}>
+              {t("destination")}
+            </label>
+            <input id={`${id}-q`} name="q" placeholder={t("destinationPlaceholder")} className={field} />
+          </div>
+          <div className={cn(cell, "max-lg:border-r")}>
+            <label htmlFor={`${id}-month`} className={label}>
+              {t("month")}
+            </label>
+            <select id={`${id}-month`} name="mjesec" defaultValue="" className={field}>
+              <option value="">{t("anyMonth")}</option>
+              {months.map((m) => (
+                <option key={m} value={m}>
+                  {tm(String(m))}
+                </option>
               ))}
-            </datalist>
-            <div className="grid gap-1.5">
-              <Label htmlFor={`${id}-from`}>{t("from")}</Label>
-              <Input id={`${id}-from`} list={`${id}-places`} value={from} onChange={(e) => setFrom(e.target.value)} placeholder={t("fromPlaceholder")} autoComplete="off" />
-            </div>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="justify-self-center max-md:-my-2 max-md:rotate-90"
-              onClick={() => {
-                setFrom(to);
-                setTo(from);
-              }}
-              aria-label={t("swap")}
+            </select>
+          </div>
+          <div className={cell}>
+            <label htmlFor={`${id}-budget`} className={label}>
+              {t("budget")}
+            </label>
+            <select id={`${id}-budget`} name="max" defaultValue="" className={field}>
+              <option value="">{t("anyBudget")}</option>
+              {[100, 200, 300, 500, 800].map((b) => (
+                <option key={b} value={b}>
+                  {t("budgetUpTo", { price: formatPrice(b) })}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="col-span-2 border-b-0! p-2 lg:col-span-1">
+            <button
+              type="submit"
+              className="inline-flex h-full min-h-12 w-full items-center justify-center gap-2 rounded-md bg-navy-950 px-6 text-base font-semibold text-white transition-colors hover:bg-navy-800"
             >
-              <ArrowLeftRight className="size-4" aria-hidden="true" />
-            </Button>
-            <div className="grid gap-1.5">
-              <Label htmlFor={`${id}-to`}>{t("to")}</Label>
-              <Input id={`${id}-to`} list={`${id}-places`} value={to} onChange={(e) => setTo(e.target.value)} placeholder={t("toPlaceholder")} autoComplete="off" />
-            </div>
-            <div className="grid gap-1.5">
-              <Label htmlFor={`${id}-date`}>{t("date")}</Label>
-              <Input id={`${id}-date`} type="date" min={todayISO()} value={date} onChange={(e) => setDate(e.target.value)} />
-            </div>
-            <Button type="submit" size="lg" className="w-full md:w-auto">
-              <Search className="size-4" aria-hidden="true" />
-              {t("findTicket")}
-            </Button>
-            <div className="flex items-center gap-2 md:col-span-5">
-              <Checkbox id={`${id}-return`} checked={returnTrip} onCheckedChange={(v) => setReturnTrip(v === true)} className="size-5" />
-              <Label htmlFor={`${id}-return`} className="min-h-11 font-normal">
-                {t("returnTrip")}
-              </Label>
-            </div>
-          </form>
-        </TabsContent>
-
-        <TabsContent value="trip" className="p-2 sm:p-3">
-          <form onSubmit={submitTrip} className="grid gap-3 md:grid-cols-[1.4fr_1fr_1fr_auto] md:items-end">
-            <div className="grid gap-1.5">
-              <Label htmlFor={`${id}-q`}>{t("destination")}</Label>
-              <Input id={`${id}-q`} name="q" placeholder={t("destinationPlaceholder")} />
-            </div>
-            <div className="grid gap-1.5">
-              <Label htmlFor={`${id}-month`}>{t("month")}</Label>
-              <NativeSelect id={`${id}-month`} name="mjesec" defaultValue="">
-                <option value="">{t("anyMonth")}</option>
-                {months.map((m) => (
-                  <option key={m} value={m}>
-                    {tm(String(m))}
-                  </option>
-                ))}
-              </NativeSelect>
-            </div>
-            <div className="grid gap-1.5">
-              <Label htmlFor={`${id}-budget`}>{t("budget")}</Label>
-              <NativeSelect id={`${id}-budget`} name="max" defaultValue="">
-                <option value="">{t("anyBudget")}</option>
-                {[100, 200, 300, 500, 800].map((b) => (
-                  <option key={b} value={b}>
-                    {t("budgetUpTo", { price: formatPrice(b) })}
-                  </option>
-                ))}
-              </NativeSelect>
-            </div>
-            <Button type="submit" size="lg" className="w-full md:w-auto">
               <Search className="size-4" aria-hidden="true" />
               {t("findTrip")}
-            </Button>
-          </form>
-        </TabsContent>
-      </Tabs>
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

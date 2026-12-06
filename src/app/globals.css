@@ -6,8 +6,10 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Biss Tours — dizajn tokeni.
- * Neutralna topla osnova, tamnoplava za tekst, Biss crvena SAMO za glavne akcije i oznake.
+ * Biss Tours — dizajn tokeni ("peron i karta").
+ * Papirna osnova, tamnoplava za tekst, Biss crvena kao puna traka (pretraga) i za glavne akcije.
+ * Oštri uglovi, linije umjesto sjena, suženi naslovi kao natpisi na stanici,
+ * monospace za vremena i cijene, tamna "peronska tabla" s jantarnim brojkama.
  * Zelena = "Polazak potvrđen", narandžasta = "Još X mjesta".
  * Svi parovi tekst/pozadina provjereni na WCAG AA (4.5:1 za tekst).
  */
@@ -27,9 +29,16 @@
   --color-biss-100: #fde5e6;
   --color-biss-50: #fff3f3;
 
-  --color-sand-50: #faf8f5; /* pozadina stranice */
-  --color-sand-100: #f3efe8;
-  --color-sand-200: #e7e1d6;
+  --color-sand-50: #f6f3ec; /* pozadina stranice (papir) */
+  --color-sand-100: #ede8dd;
+  --color-sand-200: #ddd5c6;
+
+  /* Peronska tabla */
+  --color-board-950: #0c1220;
+  --color-board-900: #131b2e;
+  --color-board-800: #1e2840;
+  --color-amber-400: #ffc233; /* 11:1 na board-900 */
+  --color-amber-300: #ffd470;
 
   /* Statusi */
   --color-ok-700: #15703a;
@@ -40,12 +49,13 @@
   --color-sold-100: #eceef2;
 
   /* Tipografija */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 
-  /* Sjene (blage) */
-  --shadow-card: 0 1px 2px rgb(15 30 61 / 0.04), 0 4px 16px rgb(15 30 61 / 0.06);
-  --shadow-lift: 0 2px 4px rgb(15 30 61 / 0.06), 0 12px 32px rgb(15 30 61 / 0.12);
+  /* Bez mekih "lebdećih" sjena: kartice su odvojene linijom, a podignut je samo panel pretrage. */
+  --shadow-card: 0 0 0 0 transparent;
+  --shadow-lift: 0 18px 40px -24px rgb(12 18 32 / 0.55);
 
   --animate-fade-up: fade-up 0.5s ease-out both;
   @keyframes fade-up {
@@ -90,7 +100,7 @@
 
 /* shadcn varijable mapirane na Biss paletu (samo svijetla tema u draftu) */
 :root {
-  --background: #faf8f5;
+  --background: #f6f3ec;
   --foreground: #0f1e3d;
   --card: #ffffff;
   --card-foreground: #0f1e3d;
@@ -100,15 +110,15 @@
   --primary-foreground: #ffffff;
   --secondary: #e6eaf2;
   --secondary-foreground: #0f1e3d;
-  --muted: #f3efe8;
-  --muted-foreground: #4f5d78; /* 6.3:1 na bijeloj */
+  --muted: #ede8dd;
+  --muted-foreground: #4a5670; /* 6.6:1 na bijeloj, 6.0:1 na papiru */
   --accent: #f2f4f9;
   --accent-foreground: #0f1e3d;
   --destructive: #b3261e;
-  --border: #e3ddd2;
-  --input: #d6cfc2;
+  --border: #d9d1c2;
+  --input: #b9b0a0;
   --ring: #1b2c52;
-  --radius: 0.75rem; /* 12px; xl = 14.4, 2xl = 19 */
+  --radius: 0.375rem; /* 6px; xl ≈ 7, 2xl ≈ 10 — oštrije, bez "jastučića" */
 }
 
 @layer base {
@@ -127,7 +137,10 @@
   h2,
   h3,
   h4 {
-    @apply font-heading tracking-tight text-navy-900;
+    @apply font-heading text-navy-900;
+    font-stretch: 78%;
+    font-weight: 800;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
   p {
@@ -170,11 +183,44 @@
 }
 
 @utility eyebrow {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-biss-600);
+  color: var(--color-biss-700);
+}
+
+/* Suženi natpis (naslovi, tabla, oznake) */
+@utility condensed {
+  font-stretch: 78%;
+}
+
+/* Brojke iste širine: vremena, cijene, datumi u tabelama */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Perforacija karte: isprekidana linija s polukružnim zarezima na krajevima (boja = pozadina oko karte) */
+@utility ticket-perf {
+  position: relative;
+  border-inline-start: 2px dashed var(--color-sand-200);
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: -9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: var(--perf-bg, var(--background));
+  }
+  &::before {
+    top: -9px;
+  }
+  &::after {
+    bottom: -9px;
+  }
 }
 
 /* Leaflet: mapa ispod sticky headera i sheetova */

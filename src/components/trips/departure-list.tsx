@@ -15,7 +15,7 @@ export function DepartureList({ departures, durationDays }: { departures: Depart
   const tt = useTranslations("trips");
   if (!departures.length) return <p className="text-muted-foreground">{tt("noDepartures")}</p>;
   return (
-    <ul className="divide-y overflow-hidden rounded-2xl bg-white ring-1 ring-border">
+    <ul className="divide-y overflow-hidden rounded-lg bg-white ring-1 ring-border">
       {departures.map((d) => {
         const soldout = d.status === "soldout" || d.seatsLeft === 0;
         return (

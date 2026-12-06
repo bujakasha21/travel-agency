@@ -9,7 +9,7 @@ export function NewsCard({ post }: { post: NewsDTO }) {
   const t = useTranslations("news");
   const locale = useLocale() as Locale;
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-border/60">
+    <article className="group relative flex flex-col overflow-hidden rounded-lg bg-white ring-1 ring-border">
       <div className="relative aspect-[16/9] bg-muted">
         <Image src={post.image.src} alt={post.image.alt} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
       </div>

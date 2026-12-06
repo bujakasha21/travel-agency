@@ -20,9 +20,9 @@ export async function Header() {
   const main = offices.find((o) => o.id === "sarajevo") ?? offices[0];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80">
+    <header className="sticky top-0 z-40 border-b border-border bg-white">
       <div className="container-page flex h-16 items-center gap-4 lg:h-[4.5rem]">
-        <Link href="/" className="-m-1 rounded-xl p-1">
+        <Link href="/" className="-m-1 rounded-md p-1">
           <Logo />
           <span className="sr-only"> — {tcm("home")}</span>
         </Link>
@@ -45,7 +45,7 @@ export async function Header() {
         <div className="ml-auto flex items-center gap-1 xl:ml-2">
           <a
             href={telHref(main.phones[0].number)}
-            className="hidden min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-navy-900 hover:bg-navy-50 md:inline-flex"
+            className="hidden min-h-11 items-center gap-2 rounded-md px-3 text-sm font-semibold text-navy-900 hover:bg-navy-50 md:inline-flex"
           >
             <Phone className="size-4 text-biss-600" aria-hidden="true" />
             <span className="sr-only">{th("callUs")}: </span>
@@ -53,14 +53,14 @@ export async function Header() {
           </a>
           <a
             href={viberHref(main.viber)}
-            className="inline-flex size-11 items-center justify-center rounded-xl text-[#7360f2] hover:bg-navy-50"
+            className="inline-flex size-11 items-center justify-center rounded-md text-[#7360f2] hover:bg-navy-50"
             aria-label={`${th("viberUs")} ${main.viber}`}
           >
             <ViberIcon className="size-5" />
           </a>
           <a
             href={telHref(main.phones[0].number)}
-            className="inline-flex size-11 items-center justify-center rounded-xl text-navy-900 hover:bg-navy-50 md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-md text-navy-900 hover:bg-navy-50 md:hidden"
             aria-label={`${th("callUs")} ${main.phones[0].number}`}
           >
             <Phone className="size-5" aria-hidden="true" />

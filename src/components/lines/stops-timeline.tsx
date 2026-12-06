@@ -46,7 +46,7 @@ export function StopsTimeline({ stops, direction }: { stops: LineStop[]; directi
                 {s.name}
               </span>
               {s.isBorder && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-sand-100 px-2 py-0.5 text-xs font-semibold text-navy-700">
+                <span className="inline-flex items-center gap-1 rounded-sm bg-sand-100 px-2 py-0.5 text-xs font-semibold text-navy-700">
                   <ShieldCheck className="size-3.5" aria-hidden="true" />
                   {t("border")}
                 </span>

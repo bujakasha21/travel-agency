@@ -20,7 +20,7 @@ export async function Footer() {
     "inline-flex min-h-9 items-center text-white/75 hover:text-white hover:underline underline-offset-4";
 
   return (
-    <footer className="mt-auto bg-navy-950 text-white">
+    <footer className="mt-auto border-t-4 border-biss-600 bg-navy-950 text-white">
       <div className="container-page grid gap-10 py-12 md:grid-cols-[1.3fr_1fr] lg:py-16">
         <div>
           <h2 className="text-xl font-bold text-white">{tnl("title")}</h2>
@@ -46,7 +46,7 @@ export async function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${label} (${t("follow")})`}
-                  className="inline-flex size-11 items-center justify-center rounded-xl text-white/75 hover:bg-white/10 hover:text-white"
+                  className="inline-flex size-11 items-center justify-center rounded-md text-white/75 hover:bg-white/10 hover:text-white"
                 >
                   <Icon className="size-5" />
                 </a>

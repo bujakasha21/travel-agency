@@ -36,7 +36,7 @@ export function Gallery({ images, title }: { images: Img[]; title: string }) {
 
   return (
     <>
-      <div className={cn("grid gap-2 overflow-hidden rounded-3xl", count > 1 ? "sm:grid-cols-[2fr_1fr] sm:grid-rows-2" : "")}>
+      <div className={cn("grid gap-2 overflow-hidden rounded-lg", count > 1 ? "sm:grid-cols-[2fr_1fr] sm:grid-rows-2" : "")}>
         {images.slice(0, 3).map((img, i) => (
           <button
             key={img.src}
@@ -57,7 +57,7 @@ export function Gallery({ images, title }: { images: Img[]; title: string }) {
               className="object-cover transition duration-500 group-hover:scale-[1.03]"
             />
             {i === 0 && count > 1 && (
-              <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-navy-950/75 px-3 py-1.5 text-sm font-medium text-white backdrop-blur sm:hidden">
+              <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-sm bg-navy-950/75 px-3 py-1.5 text-sm font-medium text-white backdrop-blur sm:hidden">
                 <Images className="size-4" aria-hidden="true" /> 1/{count}
               </span>
             )}
@@ -84,13 +84,13 @@ export function Gallery({ images, title }: { images: Img[]; title: string }) {
             <Image src={images[index].src} alt={images[index].alt} fill sizes="96vw" className="object-contain" />
           </div>
           <div className="flex items-center justify-between gap-3 p-3">
-            <button type="button" onClick={() => go(-1)} className="inline-flex size-11 items-center justify-center rounded-xl hover:bg-white/10" aria-label={t("prevPhoto")}>
+            <button type="button" onClick={() => go(-1)} className="inline-flex size-11 items-center justify-center rounded-md hover:bg-white/10" aria-label={t("prevPhoto")}>
               <ChevronLeft className="size-6" aria-hidden="true" />
             </button>
             <p className="text-center text-sm text-white/80" aria-live="polite">
               {images[index].alt} · {index + 1}/{count}
             </p>
-            <button type="button" onClick={() => go(1)} className="inline-flex size-11 items-center justify-center rounded-xl hover:bg-white/10" aria-label={t("nextPhoto")}>
+            <button type="button" onClick={() => go(1)} className="inline-flex size-11 items-center justify-center rounded-md hover:bg-white/10" aria-label={t("nextPhoto")}>
               <ChevronRight className="size-6" aria-hidden="true" />
             </button>
           </div>

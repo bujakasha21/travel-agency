@@ -5,7 +5,7 @@ export function CancellationTable({ rules }: { rules: { daysBefore: number; perc
   const t = useTranslations("trip");
   const sorted = [...rules].sort((a, b) => b.daysBefore - a.daysBefore);
   return (
-    <table className="w-full overflow-hidden rounded-2xl text-left ring-1 ring-border">
+    <table className="w-full overflow-hidden rounded-lg text-left ring-1 ring-border">
       <caption className="sr-only">{t("cancellation")}</caption>
       <thead className="bg-navy-50 text-sm">
         <tr>

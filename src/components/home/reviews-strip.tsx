@@ -20,12 +20,12 @@ export function ReviewsStrip({ reviews }: { reviews: Review[] }) {
     <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
       {reviews.map((r) => (
         <li key={r.id} className="w-[85%] shrink-0 snap-start sm:w-auto">
-          <figure className="flex h-full flex-col rounded-2xl bg-white p-5 shadow-card ring-1 ring-border/60">
+          <figure className="flex h-full flex-col border-l-4 border-biss-600 bg-white p-5">
             <Stars rating={r.rating} />
-            <blockquote className="mt-3 flex-1 text-navy-800">„{r.text}“</blockquote>
+            <blockquote className="mt-3 flex-1 text-lg leading-snug text-navy-900">„{r.text}“</blockquote>
             <figcaption className="mt-4 flex items-center justify-between text-sm">
               <span className="font-semibold text-navy-900">{r.name}</span>
-              <span className="text-muted-foreground">Google · {formatDate(r.date, locale, "short")}</span>
+              <span className="font-mono text-xs text-muted-foreground">Google · {formatDate(r.date, locale, "short")}</span>
             </figcaption>
           </figure>
         </li>

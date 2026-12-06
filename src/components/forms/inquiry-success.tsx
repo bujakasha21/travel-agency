@@ -11,7 +11,7 @@ export function InquirySuccess({ id, onReset }: { id: string; onReset?: () => vo
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => ref.current?.focus(), []);
   return (
-    <div role="status" className="rounded-2xl bg-ok-100 p-6 text-center ring-1 ring-ok-700/20">
+    <div role="status" className="rounded-lg bg-ok-100 p-6 text-center ring-1 ring-ok-700/20">
       <CheckCircle2 className="mx-auto size-10 text-ok-700" aria-hidden="true" />
       <h3 ref={ref} tabIndex={-1} className="mt-3 text-xl font-bold outline-none">
         {t("successTitle")}

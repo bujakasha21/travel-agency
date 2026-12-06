@@ -12,7 +12,7 @@ export function SchoolTripCard({ trip }: { trip: TripDTO }) {
   const tt = useTranslations("trip");
   const tc = useTranslations("common");
   return (
-    <article id={trip.slug} className="scroll-mt-28 overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-border/60">
+    <article id={trip.slug} className="scroll-mt-28 overflow-hidden rounded-lg bg-white ring-1 ring-border">
       <div className="grid md:grid-cols-[2fr_3fr]">
         <div className="relative aspect-[4/3] bg-muted md:aspect-auto md:min-h-full">
           <Image src={trip.images[0].src} alt={trip.images[0].alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />

@@ -7,7 +7,7 @@ export function PriceTable({ rows, caption }: { rows: { label: string; km: numbe
   const locale = useLocale() as Locale;
   const t = useTranslations("common");
   return (
-    <table className="w-full overflow-hidden rounded-2xl text-left ring-1 ring-border">
+    <table className="w-full overflow-hidden rounded-lg text-left ring-1 ring-border">
       <caption className="sr-only">{caption}</caption>
       <thead className="bg-navy-50 text-sm text-navy-800">
         <tr>

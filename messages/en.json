@@ -168,11 +168,11 @@
     "tabTrip": "Trip",
     "from": "From",
     "to": "To",
-    "date": "Date",
+    "date": "Departure",
     "returnTrip": "Return ticket",
     "swap": "Swap origin and destination",
-    "fromPlaceholder": "e.g. Sarajevo",
-    "toPlaceholder": "e.g. Frankfurt",
+    "fromPlaceholder": "Sarajevo",
+    "toPlaceholder": "Frankfurt, Vienna, Zagreb…",
     "destination": "Destination or type",
     "destinationPlaceholder": "e.g. Advent, Budapest",
     "month": "Month",
@@ -180,20 +180,23 @@
     "budget": "Budget",
     "anyBudget": "Any budget",
     "budgetUpTo": "up to {price}",
-    "findTicket": "Find a line",
+    "findTicket": "Find departures",
     "findTrip": "Find a trip",
-    "searchLabel": "Search"
+    "searchLabel": "Search",
+    "returnDate": "Return",
+    "optional": "optional",
+    "passengers": "Passengers"
   },
   "home": {
     "heroEyebrow": "On the road with you since 1991",
-    "heroTitle": "Travel safely. From Bosnia to Europe and back.",
+    "heroTitle": "Bus tickets and trips from Bosnia and Herzegovina",
     "heroText": "Scheduled lines to Germany, Austria, Sweden and Croatia, Advent and shopping trips, and school tours.",
     "heroImageAlt": "Coach on a mountain road at dawn",
     "featuredTitle": "Featured trips",
     "featuredText": "Dates with confirmed departures and the last available seats.",
     "byMonthTitle": "Trips by month",
-    "popularLinesTitle": "Popular lines",
-    "popularLinesText": "Scheduled departures from Sarajevo and Zenica.",
+    "popularLinesTitle": "Regular departures",
+    "popularLinesText": "Weekly timetable from Sarajevo and Zenica. Times are departures from the first stop.",
     "schoolTitle": "School trips",
     "schoolText": "Programmes for primary and secondary schools, licensed guides, coaches with seat belts and tachographs. We send you an offer within 24 hours.",
     "schoolCta": "Request an offer",
@@ -210,6 +213,14 @@
       "utaLabel": "Association of Travel Agencies",
       "rating": "{rating} / 5",
       "ratingLabel": "{count} Google reviews"
+    },
+    "quickRoutes": "Popular:",
+    "board": {
+      "time": "Departs",
+      "route": "Route",
+      "days": "Days",
+      "price": "Fare",
+      "allLines": "All lines"
     }
   },
   "newsletter": {
@@ -242,7 +253,8 @@
     "international": "International",
     "resultsFor": "Results for {from} → {to}",
     "runsOnDate": "Runs on the selected date",
-    "notOnDate": "Does not run on the selected date"
+    "notOnDate": "Does not run on the selected date",
+    "clearSearch": "Clear search"
   },
   "line": {
     "timetable": "Timetable",

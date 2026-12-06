@@ -49,7 +49,7 @@ function Chip({ active, onClick, children, role = "checkbox" }: { active: boolea
       aria-checked={active}
       onClick={onClick}
       className={cn(
-        "min-h-10 rounded-full px-3.5 text-sm font-medium ring-1 transition-colors",
+        "min-h-10 rounded-sm px-3.5 text-sm font-medium ring-1 transition-colors",
         active ? "bg-navy-900 text-white ring-navy-900" : "bg-white text-navy-800 ring-border hover:ring-navy-700",
       )}
     >
@@ -178,7 +178,7 @@ export function FilterPanel({ state, facets, resultCount }: { state: TripFilterS
     <>
       {/* Desktop: bočna kolona */}
       <aside aria-label={t("filters")} className={cn("hidden lg:row-span-2 lg:block", pending && "opacity-70")}>
-        <div className="sticky top-24 rounded-2xl bg-white p-5 shadow-card ring-1 ring-border/60">
+        <div className="sticky top-24 rounded-lg bg-white p-5 ring-1 ring-border">
           <div className="mb-5 flex items-center justify-between">
             <h2 className="text-lg font-bold">{t("filters")}</h2>
             {activeCount > 0 && (
@@ -198,10 +198,10 @@ export function FilterPanel({ state, facets, resultCount }: { state: TripFilterS
             <Button variant="outline" className="lg:hidden">
               <SlidersHorizontal className="size-4" aria-hidden="true" />
               {t("showFilters")}
-              {activeCount > 0 && <span className="rounded-full bg-biss-600 px-1.5 text-xs text-white">{activeCount}</span>}
+              {activeCount > 0 && <span className="rounded-sm bg-biss-600 px-1.5 text-xs text-white">{activeCount}</span>}
             </Button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="max-h-[88dvh] gap-0 rounded-t-3xl p-0">
+          <SheetContent side="bottom" className="max-h-[88dvh] gap-0 rounded-t-lg p-0">
             <SheetHeader className="border-b p-4">
               <SheetTitle>{t("filters")}</SheetTitle>
               <SheetDescription className="sr-only">{t("intro")}</SheetDescription>

@@ -45,7 +45,7 @@ export function OfficeStatus({ hours, className }: { hours: Hours; className?: s
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold",
+        "inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-sm font-semibold",
         open === "open" ? "bg-ok-100 text-ok-700" : "bg-sold-100 text-sold-700",
         className,
       )}

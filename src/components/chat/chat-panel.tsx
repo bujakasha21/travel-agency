@@ -61,7 +61,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="false"
       aria-labelledby="chat-title"
-      className="fixed inset-0 z-50 flex flex-col bg-sand-50 sm:inset-auto sm:right-4 sm:bottom-[calc(1rem+var(--sticky-bar,0px))] sm:h-[min(40rem,calc(100dvh-6rem))] sm:w-[25rem] sm:overflow-hidden sm:rounded-3xl sm:shadow-lift sm:ring-1 sm:ring-border"
+      className="fixed inset-0 z-50 flex flex-col bg-sand-50 sm:inset-auto sm:right-4 sm:bottom-[calc(1rem+var(--sticky-bar,0px))] sm:h-[min(40rem,calc(100dvh-6rem))] sm:w-[25rem] sm:overflow-hidden sm:rounded-lg sm:shadow-lift sm:ring-1 sm:ring-border"
     >
       <header className="flex items-center gap-3 border-b bg-navy-900 px-4 py-3 text-white">
         <span className="inline-flex size-9 items-center justify-center rounded-full bg-white/10">
@@ -77,20 +77,20 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={() => (stop(), setMessages([]), clearError())}
-            className="inline-flex size-11 items-center justify-center rounded-xl hover:bg-white/10"
+            className="inline-flex size-11 items-center justify-center rounded-md hover:bg-white/10"
             aria-label={t("reset")}
             title={t("reset")}
           >
             <RotateCcw className="size-4" aria-hidden="true" />
           </button>
         )}
-        <button type="button" onClick={onClose} className="inline-flex size-11 items-center justify-center rounded-xl hover:bg-white/10" aria-label={t("close")}>
+        <button type="button" onClick={onClose} className="inline-flex size-11 items-center justify-center rounded-md hover:bg-white/10" aria-label={t("close")}>
           <X className="size-5" aria-hidden="true" />
         </button>
       </header>
 
       <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-4" aria-live="polite" aria-busy={busy}>
-        <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-white p-3 text-sm text-navy-900 ring-1 ring-border/70">{t("welcome")}</div>
+        <div className="max-w-[90%] rounded-lg rounded-tl-sm bg-white p-3 text-sm text-navy-900 ring-1 ring-border">{t("welcome")}</div>
 
         {messages.length === 0 && (
           <div className="mt-4 grid gap-2">
@@ -99,7 +99,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
                 key={s}
                 type="button"
                 onClick={() => send(s)}
-                className="min-h-11 rounded-xl bg-white px-3 text-left text-sm font-medium text-navy-900 ring-1 ring-border hover:ring-navy-700"
+                className="min-h-11 rounded-md bg-white px-3 text-left text-sm font-medium text-navy-900 ring-1 ring-border hover:ring-navy-700"
               >
                 {s}
               </button>
@@ -117,8 +117,8 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
                     <div
                       key={i}
                       className={cn(
-                        "max-w-[90%] rounded-2xl p-3 text-sm",
-                        m.role === "user" ? "rounded-tr-sm bg-navy-900 text-white" : "rounded-tl-sm bg-white text-navy-900 ring-1 ring-border/70",
+                        "max-w-[90%] rounded-lg p-3 text-sm",
+                        m.role === "user" ? "rounded-tr-sm bg-navy-900 text-white" : "rounded-tl-sm bg-white text-navy-900 ring-1 ring-border",
                       )}
                     >
                       {m.role === "user" ? part.text : <RichText text={part.text} />}
@@ -148,7 +148,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
           </p>
         )}
         {error && (
-          <div role="alert" className="mt-3 rounded-xl bg-biss-50 p-3 text-sm text-biss-700">
+          <div role="alert" className="mt-3 rounded-md bg-biss-50 p-3 text-sm text-biss-700">
             <p className="font-medium">{rateLimited ? t("rateLimited") : t("error")}</p>
             <a href="viber://chat?number=%2B38761053132" className="mt-2 inline-flex min-h-9 items-center gap-1.5 font-semibold underline">
               <ViberIcon className="size-4" /> {tc("viber")} 061 053 132
@@ -182,7 +182,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
               }
             }}
             placeholder={t("placeholder")}
-            className="max-h-32 min-h-11 flex-1 resize-none rounded-xl border border-input bg-white px-3 py-2.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-sm"
+            className="max-h-32 min-h-11 flex-1 resize-none rounded-md border border-input bg-white px-3 py-2.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-sm"
           />
           <Button type="submit" size="icon" className="size-11 shrink-0" disabled={busy || !input.trim()} aria-label={t("send")}>
             {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <ArrowUp className="size-5" aria-hidden="true" />}

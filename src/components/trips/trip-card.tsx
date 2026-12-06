@@ -21,7 +21,7 @@ export function TripCard({ trip, priority = false, className }: { trip: TripDTO;
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-2xl bg-card shadow-card ring-1 ring-border/60 transition hover:-translate-y-0.5 hover:shadow-lift",
+        "group relative flex flex-col overflow-hidden rounded-lg bg-card ring-1 ring-border transition-colors hover:ring-navy-900",
         className,
       )}
     >
@@ -32,11 +32,11 @@ export function TripCard({ trip, priority = false, className }: { trip: TripDTO;
           fill
           priority={priority}
           sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className="object-cover"
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           {trip.category && (
-            <span className="rounded-full bg-navy-950/75 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
+            <span className="rounded-sm bg-navy-950 px-2 py-1 font-mono text-[0.7rem] font-medium tracking-wide text-white uppercase">
               {tcat(trip.category)}
             </span>
           )}
@@ -52,7 +52,7 @@ export function TripCard({ trip, priority = false, className }: { trip: TripDTO;
             {trip.title}
           </Link>
         </h3>
-        <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+        <ul className="mt-2 mb-4 space-y-1 text-sm text-muted-foreground">
           <li className="flex items-center gap-1.5">
             <MapPin className="size-4 shrink-0" aria-hidden="true" />
             {trip.destinations.join(" · ")}
@@ -70,7 +70,7 @@ export function TripCard({ trip, priority = false, className }: { trip: TripDTO;
             </li>
           )}
         </ul>
-        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+        <div className="mt-auto flex items-end justify-between gap-3 border-t-2 border-dashed border-sand-200 pt-3">
           <div>{dep && trip.kind === "trip" && <AvailabilityBadge departure={dep} />}</div>
           <p className="text-right">
             {trip.priceOnRequest || trip.priceFrom === null ? (
@@ -78,7 +78,7 @@ export function TripCard({ trip, priority = false, className }: { trip: TripDTO;
             ) : (
               <>
                 <span className="block text-xs text-muted-foreground">{t("from")}</span>
-                <Price km={trip.priceFrom} className="font-heading text-xl font-extrabold text-navy-900" />
+                <Price km={trip.priceFrom} className="font-mono text-xl font-semibold tabular text-navy-900" />
               </>
             )}
           </p>

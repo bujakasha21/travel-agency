@@ -8,7 +8,7 @@ import type { LineStop } from "@/lib/schemas";
 export default function StopsMap({ stops, label }: { stops: LineStop[]; label: string }) {
   const points = stops.map((s) => s.coords);
   return (
-    <div role="region" aria-label={label} className="h-80 overflow-hidden rounded-2xl ring-1 ring-border sm:h-[28rem]">
+    <div role="region" aria-label={label} className="h-80 overflow-hidden rounded-lg ring-1 ring-border sm:h-[28rem]">
       <MapContainer bounds={points} boundsOptions={{ padding: [24, 24] }} scrollWheelZoom={false} className="size-full">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

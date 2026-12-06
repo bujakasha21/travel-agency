@@ -166,13 +166,13 @@
   "search": {
     "tabTicket": "Autobuska karta",
     "tabTrip": "Putovanje",
-    "from": "Od",
-    "to": "Do",
-    "date": "Datum",
+    "from": "Odakle",
+    "to": "Dokle",
+    "date": "Polazak",
     "returnTrip": "Povratna karta",
     "swap": "Zamijeni polazište i odredište",
-    "fromPlaceholder": "npr. Sarajevo",
-    "toPlaceholder": "npr. Frankfurt",
+    "fromPlaceholder": "Sarajevo",
+    "toPlaceholder": "Frankfurt, Beč, Zagreb…",
     "destination": "Destinacija ili tip",
     "destinationPlaceholder": "npr. advent, Budimpešta",
     "month": "Mjesec",
@@ -180,20 +180,23 @@
     "budget": "Budžet",
     "anyBudget": "Bilo koji budžet",
     "budgetUpTo": "do {price}",
-    "findTicket": "Traži liniju",
+    "findTicket": "Traži polaske",
     "findTrip": "Traži putovanje",
-    "searchLabel": "Pretraga"
+    "searchLabel": "Pretraga",
+    "returnDate": "Povratak",
+    "optional": "neobavezno",
+    "passengers": "Putnici"
   },
   "home": {
     "heroEyebrow": "Od 1991. na putu s vama",
-    "heroTitle": "Putujte sigurno. Iz Bosne u Evropu i nazad.",
+    "heroTitle": "Autobuske karte i putovanja iz Bosne i Hercegovine",
     "heroText": "Redovne linije do Njemačke, Austrije, Švedske i Hrvatske, advent i shopping putovanja, ekskurzije za škole.",
     "heroImageAlt": "Turistički autobus na planinskom putu u zoru",
     "featuredTitle": "Izdvojena putovanja",
     "featuredText": "Termini s potvrđenim polaskom i posljednjim slobodnim mjestima.",
     "byMonthTitle": "Putovanja po mjesecima",
-    "popularLinesTitle": "Popularne linije",
-    "popularLinesText": "Redovni polasci iz Sarajeva i Zenice.",
+    "popularLinesTitle": "Redovni polasci",
+    "popularLinesText": "Sedmični red vožnje iz Sarajeva i Zenice. Vremena su polasci s prve stanice.",
     "schoolTitle": "Ekskurzije za škole",
     "schoolText": "Programi za osnovne i srednje škole, licencirani vodiči, autobusi s pojasevima i tahografom. Ponudu šaljemo u roku od 24 sata.",
     "schoolCta": "Zatražite ponudu",
@@ -210,6 +213,14 @@
       "utaLabel": "Udruženje turističkih agencija",
       "rating": "{rating} / 5",
       "ratingLabel": "{count} Google recenzija"
+    },
+    "quickRoutes": "Često traženo:",
+    "board": {
+      "time": "Polazak",
+      "route": "Relacija",
+      "days": "Dani",
+      "price": "Cijena",
+      "allLines": "Sve linije"
     }
   },
   "newsletter": {
@@ -242,7 +253,8 @@
     "international": "Međunarodna",
     "resultsFor": "Rezultati za {from} → {to}",
     "runsOnDate": "Vozi na odabrani datum",
-    "notOnDate": "Ne vozi na odabrani datum"
+    "notOnDate": "Ne vozi na odabrani datum",
+    "clearSearch": "Očisti pretragu"
   },
   "line": {
     "timetable": "Red vožnje",

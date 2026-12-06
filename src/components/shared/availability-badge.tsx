@@ -10,7 +10,7 @@ export function AvailabilityBadge({ departure, className }: { departure: Departu
   const t = useTranslations("availability");
   if (departure.status === "soldout" || departure.seatsLeft === 0) {
     return (
-      <span className={cn("inline-flex items-center gap-1 rounded-full bg-sold-100 px-2.5 py-1 text-xs font-semibold text-sold-700", className)}>
+      <span className={cn("inline-flex items-center gap-1 rounded-sm bg-sold-100 px-2.5 py-1 text-xs font-semibold text-sold-700", className)}>
         <XCircle className="size-3.5" aria-hidden="true" />
         {t("soldout")}
       </span>
@@ -18,7 +18,7 @@ export function AvailabilityBadge({ departure, className }: { departure: Departu
   }
   if (departure.seatsLeft <= LOW_SEATS) {
     return (
-      <span className={cn("inline-flex items-center gap-1 rounded-full bg-warn-100 px-2.5 py-1 text-xs font-semibold text-warn-700", className)}>
+      <span className={cn("inline-flex items-center gap-1 rounded-sm bg-warn-100 px-2.5 py-1 text-xs font-semibold text-warn-700", className)}>
         <Users className="size-3.5" aria-hidden="true" />
         {t("seatsLeft", { count: departure.seatsLeft })}
       </span>
@@ -26,14 +26,14 @@ export function AvailabilityBadge({ departure, className }: { departure: Departu
   }
   if (departure.status === "confirmed") {
     return (
-      <span className={cn("inline-flex items-center gap-1 rounded-full bg-ok-100 px-2.5 py-1 text-xs font-semibold text-ok-700", className)}>
+      <span className={cn("inline-flex items-center gap-1 rounded-sm bg-ok-100 px-2.5 py-1 text-xs font-semibold text-ok-700", className)}>
         <CheckCircle2 className="size-3.5" aria-hidden="true" />
         {t("confirmed")}
       </span>
     );
   }
   return (
-    <span className={cn("inline-flex items-center gap-1 rounded-full bg-navy-50 px-2.5 py-1 text-xs font-semibold text-navy-700", className)}>
+    <span className={cn("inline-flex items-center gap-1 rounded-sm bg-navy-50 px-2.5 py-1 text-xs font-semibold text-navy-700", className)}>
       {t("open")}
     </span>
   );
@@ -45,7 +45,7 @@ export function TripBadge({ badge }: { badge: "hot" | "novo" | "posljednja-mjest
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold shadow-sm",
+        "inline-flex items-center gap-1 rounded-sm px-2.5 py-1 text-xs font-bold shadow-sm",
         badge === "posljednja-mjesta" ? "bg-warn-700 text-white" : badge === "hot" ? "bg-biss-600 text-white" : "bg-white text-navy-900",
       )}
     >

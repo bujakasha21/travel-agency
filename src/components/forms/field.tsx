@@ -96,7 +96,7 @@ export function Counter({
             set(value + step);
           }
         }}
-        className="flex items-center gap-1 rounded-xl"
+        className="flex items-center gap-1 rounded-md"
       >
         <button
           type="button"
@@ -104,7 +104,7 @@ export function Counter({
           onClick={() => set(value - 1)}
           disabled={value <= min}
           aria-label={`${label} −1`}
-          className="inline-flex size-11 items-center justify-center rounded-xl border bg-white text-navy-900 hover:bg-navy-50 disabled:opacity-40"
+          className="inline-flex size-11 items-center justify-center rounded-md border bg-white text-navy-900 hover:bg-navy-50 disabled:opacity-40"
         >
           <Minus className="size-4" aria-hidden="true" />
         </button>
@@ -115,7 +115,7 @@ export function Counter({
           onClick={() => set(value + 1)}
           disabled={value >= max}
           aria-label={`${label} +1`}
-          className="inline-flex size-11 items-center justify-center rounded-xl border bg-white text-navy-900 hover:bg-navy-50 disabled:opacity-40"
+          className="inline-flex size-11 items-center justify-center rounded-md border bg-white text-navy-900 hover:bg-navy-50 disabled:opacity-40"
         >
           <Plus className="size-4" aria-hidden="true" />
         </button>

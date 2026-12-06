@@ -36,7 +36,7 @@ export function SavedList({ cards }: { cards: Record<string, ReactNode> }) {
     return (
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
         {[0, 1, 2].map((i) => (
-          <Skeleton key={i} className="aspect-[4/5] rounded-2xl" />
+          <Skeleton key={i} className="aspect-[4/5] rounded-lg" />
         ))}
       </div>
     );
@@ -45,7 +45,7 @@ export function SavedList({ cards }: { cards: Record<string, ReactNode> }) {
   return (
     <>
       {!canStore && (
-        <p role="alert" className="mb-6 rounded-xl bg-warn-100 p-4 text-sm font-medium text-warn-700">
+        <p role="alert" className="mb-6 rounded-md bg-warn-100 p-4 text-sm font-medium text-warn-700">
           {t("storageError")}
         </p>
       )}
@@ -56,7 +56,7 @@ export function SavedList({ cards }: { cards: Record<string, ReactNode> }) {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl bg-white p-10 text-center ring-1 ring-border">
+        <div className="rounded-lg bg-white p-10 text-center ring-1 ring-border">
           <Heart className="mx-auto size-10 text-navy-600" aria-hidden="true" />
           <p className="mt-3 text-lg font-semibold text-navy-900">{t("empty")}</p>
           <p className="mt-1 text-muted-foreground">{t("emptyHint")}</p>

@@ -9,7 +9,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
   const t = useTranslations("share");
   const tc = useTranslations("common");
   const text = `${title} — ${url}`;
-  const btn = "inline-flex size-11 items-center justify-center rounded-xl border bg-white text-navy-900 hover:bg-navy-50";
+  const btn = "inline-flex size-11 items-center justify-center rounded-md border bg-white text-navy-900 hover:bg-navy-50";
 
   const copy = async () => {
     try {

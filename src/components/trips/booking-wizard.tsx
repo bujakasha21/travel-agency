@@ -84,7 +84,7 @@ export function BookingWizard({ trip }: { trip: TripDTO }) {
   };
 
   if (!trip.departures.length || !firstOpen) {
-    return <p className="rounded-2xl bg-sand-100 p-4 text-navy-800">{tt("selectDeparture")}: —</p>;
+    return <p className="rounded-lg bg-sand-100 p-4 text-navy-800">{tt("selectDeparture")}: —</p>;
   }
   if (successId) return <InquirySuccess id={successId} onReset={() => (reset(), form.reset(), setStep(1))} />;
 
@@ -140,7 +140,7 @@ export function BookingWizard({ trip }: { trip: TripDTO }) {
                         disabled={disabled}
                         onClick={() => field.onChange(d.date)}
                         className={cn(
-                          "flex min-h-14 items-center justify-between gap-3 rounded-xl border-2 bg-white px-4 py-2 text-left transition",
+                          "flex min-h-14 items-center justify-between gap-3 rounded-md border-2 bg-white px-4 py-2 text-left transition",
                           checked ? "border-navy-900 shadow-sm" : "border-border hover:border-navy-600",
                           disabled && "cursor-not-allowed opacity-55 hover:border-border",
                         )}
@@ -169,7 +169,7 @@ export function BookingWizard({ trip }: { trip: TripDTO }) {
                       aria-checked={field.value === p.city}
                       onClick={() => field.onChange(p.city)}
                       className={cn(
-                        "flex min-h-12 items-center gap-3 rounded-xl border-2 bg-white px-3 py-2 text-left",
+                        "flex min-h-12 items-center gap-3 rounded-md border-2 bg-white px-3 py-2 text-left",
                         field.value === p.city ? "border-navy-900" : "border-border hover:border-navy-600",
                       )}
                     >
@@ -190,7 +190,7 @@ export function BookingWizard({ trip }: { trip: TripDTO }) {
       )}
 
       {step === 2 && (
-        <fieldset className="rounded-2xl border p-4">
+        <fieldset className="rounded-lg border p-4">
           <legend className="px-1 text-sm font-semibold">{tc("perPerson")}</legend>
           <div className="divide-y">
             {trip.prices.map((p) => (
@@ -232,7 +232,7 @@ export function BookingWizard({ trip }: { trip: TripDTO }) {
       )}
 
       {/* Sažetak cijene */}
-      <div className="mt-6 rounded-2xl bg-navy-50 p-4" aria-live="polite">
+      <div className="mt-6 rounded-lg bg-navy-50 p-4" aria-live="polite">
         <h3 className="text-sm font-semibold">{t("summary")}</h3>
         <p className="mt-1 text-sm text-navy-800">
           {departure ? formatDateRange(departure.date, trip.durationDays, locale) : "—"}
@@ -259,7 +259,7 @@ export function BookingWizard({ trip }: { trip: TripDTO }) {
       </div>
 
       {formError && (
-        <p role="alert" className="mt-4 rounded-xl bg-biss-50 p-3 text-sm font-medium text-biss-700">
+        <p role="alert" className="mt-4 rounded-md bg-biss-50 p-3 text-sm font-medium text-biss-700">
           {formError}
         </p>
       )}

@@ -44,7 +44,7 @@ export default async function RentalPage({ params }: PageProps<"/[locale]/najam-
         <SectionHeading id="fleet" title={t("fleetTitle")} text={t("fleetText")} />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {fleet.map((b) => (
-            <li key={b.id} className="overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-border/60">
+            <li key={b.id} className="overflow-hidden rounded-lg bg-white ring-1 ring-border">
               <div className="relative aspect-[4/3] bg-muted">
                 <Image src={b.image.src} alt={b.image.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
               </div>
@@ -56,7 +56,7 @@ export default async function RentalPage({ params }: PageProps<"/[locale]/najam-
                 </p>
                 <ul className="mt-3 flex flex-wrap gap-1.5">
                   {b.features.map((f) => (
-                    <li key={f} className="rounded-full bg-navy-50 px-2.5 py-1 text-xs font-medium text-navy-800">
+                    <li key={f} className="rounded-sm bg-navy-50 px-2.5 py-1 text-xs font-medium text-navy-800">
                       {f}
                     </li>
                   ))}
@@ -71,21 +71,21 @@ export default async function RentalPage({ params }: PageProps<"/[locale]/najam-
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <SectionHeading id="rental-form" title={t("formTitle")} text={t("formIntro")} />
-            <div className="rounded-2xl bg-navy-50 p-5">
+            <div className="rounded-lg bg-navy-50 p-5">
               <p className="font-semibold text-navy-900">{t("preferCall", { city: rentalOffice.city })}</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <a href={telHref(rentalOffice.phones[0].number)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 font-semibold text-navy-900 ring-1 ring-border hover:ring-navy-700">
+                <a href={telHref(rentalOffice.phones[0].number)} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-white px-4 font-semibold text-navy-900 ring-1 ring-border hover:ring-navy-700">
                   <Phone className="size-4" aria-hidden="true" />
                   {rentalOffice.phones[0].number}
                 </a>
-                <a href={viberHref(rentalOffice.viber)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 font-semibold text-navy-900 ring-1 ring-border hover:ring-navy-700">
+                <a href={viberHref(rentalOffice.viber)} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-white px-4 font-semibold text-navy-900 ring-1 ring-border hover:ring-navy-700">
                   <ViberIcon className="size-4 text-[#7360f2]" />
                   {tc("viber")}
                 </a>
               </div>
             </div>
           </div>
-          <div className="rounded-2xl bg-sand-50 p-5 ring-1 ring-border/60 sm:p-8">
+          <div className="rounded-lg bg-sand-50 p-5 ring-1 ring-border sm:p-8">
             <BusRentalForm />
           </div>
         </div>

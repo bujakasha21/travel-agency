@@ -26,7 +26,7 @@ function Segmented<T extends string>({
   title?: (v: T) => string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-xl bg-navy-50 p-1">
+    <div role="radiogroup" aria-label={label} className="inline-flex rounded-md bg-navy-50 p-1">
       {options.map((o) => (
         <button
           key={o}

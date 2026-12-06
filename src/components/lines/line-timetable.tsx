@@ -28,7 +28,7 @@ export function LineTimetable({ line }: { line: LineDTO }) {
     const to = d === "outbound" ? line.to : line.from;
     return (
       <TabsContent value={d} className="mt-6">
-        <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl bg-navy-50 p-4">
+        <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-lg bg-navy-50 p-4">
           <p className="flex items-center gap-2 font-heading text-lg font-bold">
             {info.from} <ArrowRight className="size-4 text-biss-600" aria-hidden="true" /> {to}
           </p>

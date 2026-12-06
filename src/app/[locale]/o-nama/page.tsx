@@ -50,7 +50,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/o-nama"
         </h2>
         <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {numbers.map((n) => (
-            <div key={n.label} className="rounded-2xl bg-white p-5 text-center shadow-card ring-1 ring-border/60">
+            <div key={n.label} className="rounded-lg bg-white p-5 text-center ring-1 ring-border">
               <dt className="order-2 mt-1 text-sm text-muted-foreground">{n.label}</dt>
               <dd className="font-heading text-4xl font-extrabold text-navy-900">{n.value}</dd>
             </div>
@@ -76,14 +76,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/o-nama"
             <div>
               <h2 className="mb-4 text-2xl font-bold">{t("licensesTitle")}</h2>
               <ul className="grid gap-3">
-                <li className="flex gap-3 rounded-xl bg-sand-50 p-4">
+                <li className="flex gap-3 rounded-md bg-sand-50 p-4">
                   <Award className="size-6 shrink-0 text-navy-700" aria-hidden="true" />
                   <span>
                     <span className="block font-semibold">ISO 9001:2015</span>
                     <span className="text-sm text-muted-foreground">{t("isoText")}</span>
                   </span>
                 </li>
-                <li className="flex gap-3 rounded-xl bg-sand-50 p-4">
+                <li className="flex gap-3 rounded-md bg-sand-50 p-4">
                   <BadgeCheck className="size-6 shrink-0 text-navy-700" aria-hidden="true" />
                   <span>
                     <span className="block font-semibold">UTA</span>
@@ -91,7 +91,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/o-nama"
                   </span>
                 </li>
                 {offices.map((o) => (
-                  <li key={o.id} className="flex gap-3 rounded-xl bg-sand-50 p-4">
+                  <li key={o.id} className="flex gap-3 rounded-md bg-sand-50 p-4">
                     <Building2 className="size-6 shrink-0 text-navy-700" aria-hidden="true" />
                     <span>
                       <span className="block font-semibold">Biss Tours {o.city}</span>
@@ -109,7 +109,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/o-nama"
                 href={site.social.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block aspect-video overflow-hidden rounded-2xl bg-navy-900"
+                className="group relative block aspect-video overflow-hidden rounded-lg bg-navy-900"
               >
                 <Image src={img.busDoubleDecker.src} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover opacity-60 transition group-hover:opacity-70" />
                 <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white">
@@ -137,7 +137,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/o-nama"
           <p className="mt-2 max-w-2xl text-white/80">{t("groupText")}</p>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {group.map(({ key, Icon }) => (
-              <li key={key} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+              <li key={key} className="rounded-lg bg-white/5 p-5 ring-1 ring-white/10">
                 <Icon className="size-7 text-biss-100" aria-hidden="true" />
                 <h3 className="mt-3 text-lg font-bold text-white">{t(`group.${key}.name`)}</h3>
                 <p className="mt-1 text-white/75">{t(`group.${key}.text`)}</p>

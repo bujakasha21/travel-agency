@@ -43,7 +43,7 @@ export default async function SchoolPage({ params }: PageProps<"/[locale]/ekskur
           {t("title")}
         </h2>
         <Tabs defaultValue="osnovna">
-          <TabsList className="mb-6 h-12 w-full max-w-md rounded-xl bg-navy-50 p-1">
+          <TabsList className="mb-6 h-12 w-full max-w-md rounded-md bg-navy-50 p-1">
             <TabsTrigger value="osnovna" className="h-10 rounded-lg text-base">
               {t("tabPrimary")}
             </TabsTrigger>
@@ -117,7 +117,7 @@ export default async function SchoolPage({ params }: PageProps<"/[locale]/ekskur
             {faq.length > 0 && (
               <>
                 <h3 className="mt-8 mb-2 text-lg font-bold">{tcm("faq")}</h3>
-                <Accordion type="single" collapsible className="rounded-2xl bg-white px-4 ring-1 ring-border">
+                <Accordion type="single" collapsible className="rounded-lg bg-white px-4 ring-1 ring-border">
                   {faq.map((f) => (
                     <AccordionItem key={f.id} value={f.id}>
                       <AccordionTrigger className="min-h-12 items-center text-base">{f.q}</AccordionTrigger>
@@ -135,7 +135,7 @@ export default async function SchoolPage({ params }: PageProps<"/[locale]/ekskur
               </>
             )}
           </div>
-          <div className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-border/60 sm:p-8">
+          <div className="rounded-lg bg-white p-5 ring-1 ring-border sm:p-8">
             <SchoolInquiryForm destinations={[...primary, ...secondary].map((x) => x.title)} />
           </div>
         </div>

@@ -29,7 +29,7 @@ export function MobileNav({ offices }: { offices: OfficeContact[] }) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        className="inline-flex size-11 items-center justify-center rounded-xl text-navy-900 hover:bg-navy-50 lg:hidden"
+        className="inline-flex size-11 items-center justify-center rounded-md text-navy-900 hover:bg-navy-50 lg:hidden"
         aria-label={t("openMenu")}
       >
         <Menu className="size-6" aria-hidden="true" />
@@ -64,7 +64,7 @@ export function MobileNav({ offices }: { offices: OfficeContact[] }) {
               <li key={href}>
                 <Link
                   href={href}
-                  className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-navy-800 hover:bg-navy-50"
+                  className="flex min-h-11 items-center gap-3 rounded-md px-3 text-navy-800 hover:bg-navy-50"
                 >
                   <Icon className="size-4 text-navy-600" aria-hidden="true" />
                   {label}
@@ -85,14 +85,14 @@ export function MobileNav({ offices }: { offices: OfficeContact[] }) {
               <span className="w-20 text-sm font-semibold text-navy-900">{o.city}</span>
               <a
                 href={telHref(o.phone)}
-                className="inline-flex min-h-11 flex-1 items-center gap-2 rounded-xl bg-white px-3 text-sm font-medium shadow-sm"
+                className="inline-flex min-h-11 flex-1 items-center gap-2 rounded-md bg-white px-3 text-sm font-medium shadow-sm"
               >
                 <Phone className="size-4 text-biss-600" aria-hidden="true" />
                 {o.phone}
               </a>
               <a
                 href={viberHref(o.viber)}
-                className="inline-flex size-11 items-center justify-center rounded-xl bg-white text-[#7360f2] shadow-sm"
+                className="inline-flex size-11 items-center justify-center rounded-md bg-white text-[#7360f2] shadow-sm"
                 aria-label={`${tc("viber")} ${o.city}`}
               >
                 <ViberIcon className="size-5" />

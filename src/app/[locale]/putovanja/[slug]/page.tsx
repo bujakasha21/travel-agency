@@ -60,7 +60,7 @@ export default async function TripPage({ params }: PageProps<"/[locale]/putovanj
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_26rem]">
           <div className="min-w-0">
             <div className="flex flex-wrap gap-2">
-              {trip.category && <span className="rounded-full bg-navy-50 px-3 py-1 text-sm font-semibold text-navy-800">{tcat(trip.category)}</span>}
+              {trip.category && <span className="rounded-sm bg-navy-50 px-3 py-1 text-sm font-semibold text-navy-800">{tcat(trip.category)}</span>}
               {trip.badges.map((b) => (
                 <TripBadge key={b} badge={b} />
               ))}
@@ -103,7 +103,7 @@ export default async function TripPage({ params }: PageProps<"/[locale]/putovanj
               <h2 id="pickup" className="mb-4 text-2xl font-bold">{t("pickupPoints")}</h2>
               <ol className="grid gap-2 sm:grid-cols-2">
                 {trip.pickupPoints.map((p) => (
-                  <li key={p.city} className="flex items-center gap-3 rounded-xl bg-white px-4 py-3 ring-1 ring-border">
+                  <li key={p.city} className="flex items-center gap-3 rounded-md bg-white px-4 py-3 ring-1 ring-border">
                     <span className="font-heading text-lg font-bold tabular-nums text-navy-900">{p.time}</span>
                     <span>
                       <span className="block font-semibold">{p.city}</span>
@@ -121,7 +121,7 @@ export default async function TripPage({ params }: PageProps<"/[locale]/putovanj
 
             <section aria-labelledby="program" className="mt-10">
               <h2 id="program" className="mb-4 text-2xl font-bold">{t("program")}</h2>
-              <Accordion type="multiple" defaultValue={["d0"]} className="rounded-2xl bg-white px-4 ring-1 ring-border">
+              <Accordion type="multiple" defaultValue={["d0"]} className="rounded-lg bg-white px-4 ring-1 ring-border">
                 {trip.program.map((p, i) => (
                   <AccordionItem key={p.day} value={`d${i}`}>
                     <AccordionTrigger className="min-h-14 items-center text-base">
@@ -139,7 +139,7 @@ export default async function TripPage({ params }: PageProps<"/[locale]/putovanj
             </section>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
-              <section aria-labelledby="incl" className="rounded-2xl bg-ok-100/50 p-5 ring-1 ring-ok-700/15">
+              <section aria-labelledby="incl" className="rounded-lg bg-ok-100/50 p-5 ring-1 ring-ok-700/15">
                 <h2 id="incl" className="mb-3 text-lg font-bold">{t("included")}</h2>
                 <ul className="space-y-2">
                   {trip.included.map((x) => (
@@ -150,7 +150,7 @@ export default async function TripPage({ params }: PageProps<"/[locale]/putovanj
                   ))}
                 </ul>
               </section>
-              <section aria-labelledby="excl" className="rounded-2xl bg-white p-5 ring-1 ring-border">
+              <section aria-labelledby="excl" className="rounded-lg bg-white p-5 ring-1 ring-border">
                 <h2 id="excl" className="mb-3 text-lg font-bold">{t("excluded")}</h2>
                 <ul className="space-y-2">
                   {trip.excluded.map((x) => (
@@ -188,8 +188,8 @@ export default async function TripPage({ params }: PageProps<"/[locale]/putovanj
             </section>
           </div>
 
-          <aside id="rezervacija" aria-labelledby="book-title" className="scroll-mt-24 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:rounded-3xl">
-            <div className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-border/60 sm:p-6">
+          <aside id="rezervacija" aria-labelledby="book-title" className="scroll-mt-24 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:rounded-lg">
+            <div className="rounded-lg bg-white p-5 ring-1 ring-border sm:p-6">
               <h2 id="book-title" className="text-2xl font-bold">{t("bookTitle")}</h2>
               <p className="mt-1 mb-5 text-sm text-muted-foreground">{tc("from")} {trip.priceFrom !== null && <Price km={trip.priceFrom} className="font-bold text-navy-900" />} {tc("perPerson")}</p>
               <BookingWizard trip={trip} />

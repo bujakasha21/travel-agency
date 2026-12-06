@@ -54,7 +54,7 @@ export default async function LinePage({ params }: PageProps<"/[locale]/linije/[
         locale={locale}
       >
         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-          <span className="rounded-full bg-navy-50 px-3 py-1 font-semibold text-navy-800">
+          <span className="rounded-sm bg-navy-50 px-3 py-1 font-semibold text-navy-800">
             {line.type === "international" ? tl("international") : tl("domestic")}
           </span>
           <span className="flex items-center gap-1 text-base">
@@ -74,7 +74,7 @@ export default async function LinePage({ params }: PageProps<"/[locale]/linije/[
           </Button>
         </div>
         {line.unverified && (
-          <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-warn-100 px-3 py-2 text-sm font-medium text-warn-700">
+          <p className="mt-4 inline-flex items-center gap-2 rounded-md bg-warn-100 px-3 py-2 text-sm font-medium text-warn-700">
             <AlertTriangle className="size-4" aria-hidden="true" />
             {t("unverified")}
           </p>
@@ -115,7 +115,7 @@ export default async function LinePage({ params }: PageProps<"/[locale]/linije/[
                 </h2>
                 <ul className="grid gap-2 sm:grid-cols-2">
                   {line.discounts.map((d, i) => (
-                    <li key={i} className="flex items-center gap-3 rounded-xl bg-white p-3 ring-1 ring-border">
+                    <li key={i} className="flex items-center gap-3 rounded-md bg-white p-3 ring-1 ring-border">
                       <span className="inline-flex h-10 min-w-14 items-center justify-center rounded-lg bg-biss-50 font-heading font-extrabold text-biss-700">
                         −{d.percent}%
                       </span>
@@ -158,7 +158,7 @@ export default async function LinePage({ params }: PageProps<"/[locale]/linije/[
                 {line.amenities.map((a) => {
                   const Icon = AMENITY_ICONS[a];
                   return (
-                    <li key={a} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-3 text-sm font-medium ring-1 ring-border">
+                    <li key={a} className="inline-flex min-h-10 items-center gap-2 rounded-sm bg-white px-3 text-sm font-medium ring-1 ring-border">
                       <Icon className="size-4 text-navy-700" aria-hidden="true" />
                       {ta(a)}
                     </li>
@@ -172,7 +172,7 @@ export default async function LinePage({ params }: PageProps<"/[locale]/linije/[
                 <h2 id="line-faq" className="mb-3 text-xl font-bold">
                   {t("faq")}
                 </h2>
-                <Accordion type="single" collapsible className="rounded-2xl bg-white px-4 ring-1 ring-border">
+                <Accordion type="single" collapsible className="rounded-lg bg-white px-4 ring-1 ring-border">
                   {line.faq.map((f, i) => (
                     <AccordionItem key={i} value={`f${i}`}>
                       <AccordionTrigger className="min-h-11 text-base">{f.q}</AccordionTrigger>
@@ -195,8 +195,8 @@ export default async function LinePage({ params }: PageProps<"/[locale]/linije/[
             )}
           </div>
 
-          <section id="rezervacija" aria-labelledby="booking" className="scroll-mt-24 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:rounded-3xl">
-            <div className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-border/60 sm:p-6">
+          <section id="rezervacija" aria-labelledby="booking" className="scroll-mt-24 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:rounded-lg">
+            <div className="rounded-lg bg-white p-5 ring-1 ring-border sm:p-6">
               <h2 id="booking" className="text-2xl font-bold">
                 {t("booking")}
               </h2>

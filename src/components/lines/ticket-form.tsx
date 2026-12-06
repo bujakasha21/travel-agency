@@ -107,8 +107,23 @@ export function TicketForm({ line }: { line: LineDTO }) {
       const dir: Direction = sp.get("smjer") === "povratak" ? "inbound" : "outbound";
       if (dir === "inbound") setValue("direction", "inbound");
       const d = sp.get("datum");
-      if (d) setTimeout(() => upcomingLineDates(line, dir).includes(d) && setValue("date", d), 0);
-      if (sp.get("povratna") === "1") setValue("tripType", "return");
+      const r = sp.get("povratak");
+      const pax = Number.parseInt(sp.get("putnika") ?? "", 10);
+      if (pax > 1 && pax <= 9) setValue("adults", pax);
+      if (sp.get("povratna") === "1" || r) setValue("tripType", "return");
+      setTimeout(() => {
+        const dates = upcomingLineDates(line, dir);
+        const out = d && dates.includes(d) ? d : null;
+        if (out) setValue("date", out);
+        // Povratak: samo ako je u ponudi (dan nakon polaska, unutar važenja povratne karte)
+        if (r && out && r > out) {
+          const next = parseISODate(out);
+          next.setDate(next.getDate() + 1);
+          const back: Direction = dir === "outbound" ? "inbound" : "outbound";
+          const ok = upcomingLineDates({ ...line, bookingWindowDays: Math.min(line.returnValidityDays, 90) }, back, 40, toISODate(next)).includes(r);
+          if (ok) setTimeout(() => setValue("returnDate", r), 0);
+        }
+      }, 0);
     } catch {}
     // samo na mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -148,7 +163,7 @@ export function TicketForm({ line }: { line: LineDTO }) {
               <span id="tk-type-label" className="text-sm font-medium">
                 {t("ticketType")}
               </span>
-              <div role="radiogroup" aria-labelledby="tk-type-label" className="grid grid-cols-2 gap-1 rounded-xl bg-navy-50 p-1">
+              <div role="radiogroup" aria-labelledby="tk-type-label" className="grid grid-cols-2 gap-1 rounded-md bg-navy-50 p-1">
                 {(["oneWay", "return"] as const).map((v) => (
                   <button
                     key={v}
@@ -213,7 +228,7 @@ export function TicketForm({ line }: { line: LineDTO }) {
         )}
       </fieldset>
 
-      <fieldset className="rounded-2xl border p-4">
+      <fieldset className="rounded-lg border p-4">
         <legend className="px-1 text-sm font-semibold">{t("passengers")}</legend>
         <div className="divide-y">
           {(["adults", "children", "seniors", "students"] as const).map((key) => {
@@ -249,7 +264,7 @@ export function TicketForm({ line }: { line: LineDTO }) {
         <Textarea rows={3} {...register("note")} />
       </Field>
 
-      <div className="rounded-2xl bg-navy-50 p-4" aria-live="polite">
+      <div className="rounded-lg bg-navy-50 p-4" aria-live="polite">
         <ul className="space-y-1 text-sm">
           {rows.map((r) => (
             <li key={r.key} className="flex justify-between gap-2">
@@ -268,7 +283,7 @@ export function TicketForm({ line }: { line: LineDTO }) {
       </div>
 
       {formError && (
-        <p role="alert" className="rounded-xl bg-biss-50 p-3 text-sm font-medium text-biss-700">
+        <p role="alert" className="rounded-md bg-biss-50 p-3 text-sm font-medium text-biss-700">
           {formError}
         </p>
       )}

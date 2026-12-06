@@ -68,3 +68,12 @@ Svaka odluka koju sam donio bez pitanja, s razlogom. Kad se nešto potvrdi s Bis
 50. **Prevodi en/de** UI tekstova su mašinski (urađeni u ovom draftu, provjereni ključevi i ICU placeholderi). Sadržaj (putovanja, linije) ima en/de samo djelimično; ostalo pada na bosanski. Prije objave dati izvorni govornik da pregleda.
 51. **Lighthouse (mobilni, produkcijski build)**: Accessibility 100, Best Practices 100; SEO niži samo zbog namjernog `noindex` u demo režimu i canonicala na `NEXT_PUBLIC_SITE_URL`. Performance nije mjeren alatom u ovom draftu.
 52. **Screenshotovi** u `docs/screenshots/` su JPEG (sve stranice, desktop 1366 i mobilni 390), napravljeni Playwrightom nad produkcijskim buildom.
+
+## Redizajn (povratna informacija: "previše AI generički", pretraga na vrh)
+
+53. **Vizuelni pravac "peron i karta"** umjesto generičnog SaaS izgleda (Inter/Jakarta, zaobljene kartice, meke sjene, pilule s blurom, gradijent preko stock fotke). Novo: **Archivo** (varijabilna širina; naslovi suženi na 78% kao natpisi na stanici) + **IBM Plex Mono** za vremena, cijene i sitne oznake; radius 6px; kartice odvojene linijom, bez sjena i bez "podizanja" na hover; papirna pozadina `#f6f3ec`.
+54. **Pretraga je prvo ispod headera**: puna Biss-crvena traka (boja autobusa), naslov + jezičci "Autobuska karta / Putovanje" zakačeni za bijelu "kartu" s poljima **Odakle ⇅ Dokle | Polazak | Povratak (neobavezno) | Putnici | Traži polaske**. Ispod: brzi linkovi na najtraženije relacije. Hero fotografija je uklonjena s vrha — pretraga je važnija od atmosfere.
+55. **Isti obrazac pretrage** (`components/search/route-form.tsx`) je i na `/linije`. URL nosi `od, do, datum, povratak, putnika`; kartica linije ih prosljeđuje na stranicu linije, a forma za kartu se sama popuni (povratna karta + datum povratka ako je u ponudi, broj odraslih). Datum povratka koji nije poslije polaska se odbacuje.
+56. **Tamnoplava traka s činjenicama** (od 1991., 40 autobusa, ISO, UTA, Google ocjena) odmah ispod crvene — kao pruge na autobusu — umjesto pločica s ikonicama.
+57. **"Peronska tabla" Redovni polasci** (tamna, jantarna vremena, dani u sedmici, cijena od) zamjenjuje mrežu kartica popularnih linija na početnoj. Prikazuje sedmični red vožnje, ne "danas", da statična stranica ne zastari.
+58. **Kartica linije = karta s kuponom**: cijena desno, odvojena isprekidanom perforacijom; kartica putovanja ima isprekidanu liniju iznad cijene. Naslovi sekcija imaju debelu liniju iznad (signalizacija), zaglavlja podstranica crvenu liniju ispod, footer crvenu liniju iznad.

@@ -36,7 +36,7 @@ function TripMini({ trip, onNavigate }: { trip: TripCard; onNavigate?: () => voi
   const format = usePriceFormatter();
   const dep = trip.nextDeparture;
   return (
-    <li className="flex gap-3 rounded-xl bg-white p-2.5 ring-1 ring-border/70">
+    <li className="flex gap-3 rounded-md bg-white p-2.5 ring-1 ring-border">
       <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
         <Image src={trip.image.src} alt={trip.image.alt} fill sizes="64px" className="object-cover" />
       </div>
@@ -70,7 +70,7 @@ function LineMini({ line, onNavigate }: { line: LineCard; onNavigate?: () => voi
   const tc = useTranslations("common");
   const format = usePriceFormatter();
   return (
-    <li className="rounded-xl bg-white p-3 ring-1 ring-border/70">
+    <li className="rounded-md bg-white p-3 ring-1 ring-border">
       <p className="font-semibold text-navy-900">
         {line.from} → {line.to}
       </p>
@@ -133,7 +133,7 @@ export function ToolCards({ toolName, output, onNavigate }: { toolName: string; 
     return (
       <ul className="grid gap-2">
         {(o.offices as OfficeOut[]).map((of) => (
-          <li key={of.city} className="rounded-xl bg-white p-3 ring-1 ring-border/70">
+          <li key={of.city} className="rounded-md bg-white p-3 ring-1 ring-border">
             <p className="font-semibold text-navy-900">Biss Tours {of.city}</p>
             <p className="flex items-start gap-1 text-xs text-muted-foreground">
               <MapPin className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
@@ -155,7 +155,7 @@ export function ToolCards({ toolName, output, onNavigate }: { toolName: string; 
     );
   if (toolName === "createInquiry" && o.ok === true && typeof o.id === "string")
     return (
-      <p role="status" className="flex items-start gap-2 rounded-xl bg-ok-100 p-3 text-sm font-medium text-ok-700">
+      <p role="status" className="flex items-start gap-2 rounded-md bg-ok-100 p-3 text-sm font-medium text-ok-700">
         <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         {t("inquirySent", { id: o.id })}
       </p>

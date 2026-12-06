@@ -61,7 +61,7 @@ export function CookieBanner() {
       {visible && !settingsOpen && (
         <section
           aria-labelledby="cookie-title"
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border bg-white p-4 shadow-lift sm:inset-x-6 sm:p-5"
+          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-lg border bg-white p-4 shadow-lift sm:inset-x-6 sm:p-5"
         >
           <div className="flex gap-3">
             <Cookie className="mt-0.5 size-5 shrink-0 text-navy-700" aria-hidden="true" />
@@ -95,7 +95,7 @@ export function CookieBanner() {
             <DialogTitle>{t("title")}</DialogTitle>
             <DialogDescription>{t("text")}</DialogDescription>
           </DialogHeader>
-          <div className="divide-y rounded-xl border">
+          <div className="divide-y rounded-md border">
             {[
               {
                 id: "c-necessary",

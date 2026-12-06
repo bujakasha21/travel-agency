@@ -69,7 +69,7 @@ export function InquiryForm({ offices }: { offices: { id: "sarajevo" | "zenica";
       </Field>
       <ContactFields register={register} control={control} errors={e} idPrefix="ct" />
       {formError && (
-        <p role="alert" className="rounded-xl bg-biss-50 p-3 text-sm font-medium text-biss-700">
+        <p role="alert" className="rounded-md bg-biss-50 p-3 text-sm font-medium text-biss-700">
           {formError}
         </p>
       )}

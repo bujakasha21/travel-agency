@@ -43,7 +43,7 @@ export default async function NewsPostPage({ params }: PageProps<"/[locale]/novo
         <p className="mt-2 text-muted-foreground">
           <time dateTime={post.date}>{t("published", { date: formatDate(post.date, locale) })}</time>
         </p>
-        <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl bg-muted">
+        <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-lg bg-muted">
           <Image src={post.image.src} alt={post.image.alt} fill priority sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
         </div>
         <div className="mt-8 space-y-4 text-lg leading-relaxed text-navy-800">

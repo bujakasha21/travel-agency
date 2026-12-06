@@ -25,7 +25,7 @@ export async function LegalPage({
         <p className="mt-2 text-sm text-muted-foreground">{t("updated", { date: formatDate(updated, locale) })}</p>
       </PageHeader>
       <div className="container-page max-w-3xl py-10 sm:py-14">
-        <p className="mb-8 flex gap-2 rounded-xl bg-warn-100 p-4 text-sm font-medium text-warn-700">
+        <p className="mb-8 flex gap-2 rounded-md bg-warn-100 p-4 text-sm font-medium text-warn-700">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>
             {t("draft")} {locale !== "bs" && t("bsOnly")}

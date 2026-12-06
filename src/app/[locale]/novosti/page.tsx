@@ -29,7 +29,7 @@ export default async function NewsPage({ params, searchParams }: PageProps<"/[lo
 
   const chip = (active: boolean) =>
     cn(
-      "inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium ring-1",
+      "inline-flex min-h-11 items-center rounded-sm px-4 text-sm font-medium ring-1",
       active ? "bg-navy-900 text-white ring-navy-900" : "bg-white text-navy-800 ring-border hover:ring-navy-700",
     );
 
@@ -61,7 +61,7 @@ export default async function NewsPage({ params, searchParams }: PageProps<"/[lo
             ))}
           </div>
         ) : (
-          <p className="rounded-2xl bg-white p-8 text-center text-muted-foreground ring-1 ring-border">{t("empty")}</p>
+          <p className="rounded-lg bg-white p-8 text-center text-muted-foreground ring-1 ring-border">{t("empty")}</p>
         )}
       </section>
     </>

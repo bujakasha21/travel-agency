@@ -36,7 +36,7 @@ export function FavoriteButton({
         onClick={onClick}
         aria-pressed={saved}
         className={cn(
-          "inline-flex min-h-11 items-center gap-2 rounded-xl border bg-white px-4 text-sm font-semibold text-navy-900 hover:bg-navy-50",
+          "inline-flex min-h-11 items-center gap-2 rounded-md border bg-white px-4 text-sm font-semibold text-navy-900 hover:bg-navy-50",
           className,
         )}
       >

@@ -168,11 +168,11 @@
     "tabTrip": "Reise",
     "from": "Von",
     "to": "Nach",
-    "date": "Datum",
+    "date": "Hinfahrt",
     "returnTrip": "Hin- und Rückfahrt",
     "swap": "Abfahrts- und Zielort tauschen",
-    "fromPlaceholder": "z. B. Sarajevo",
-    "toPlaceholder": "z. B. Frankfurt",
+    "fromPlaceholder": "Sarajevo",
+    "toPlaceholder": "Frankfurt, Wien, Zagreb…",
     "destination": "Reiseziel oder Reiseart",
     "destinationPlaceholder": "z. B. Advent, Budapest",
     "month": "Monat",
@@ -180,20 +180,23 @@
     "budget": "Budget",
     "anyBudget": "Beliebiges Budget",
     "budgetUpTo": "bis {price}",
-    "findTicket": "Linie suchen",
+    "findTicket": "Verbindungen suchen",
     "findTrip": "Reise suchen",
-    "searchLabel": "Suche"
+    "searchLabel": "Suche",
+    "returnDate": "Rückfahrt",
+    "optional": "optional",
+    "passengers": "Reisende"
   },
   "home": {
     "heroEyebrow": "Seit 1991 mit Ihnen unterwegs",
-    "heroTitle": "Sicher reisen. Von Bosnien nach Europa und zurück.",
+    "heroTitle": "Busfahrkarten und Reisen aus Bosnien und Herzegowina",
     "heroText": "Linienbusse nach Deutschland, Österreich, Schweden und Kroatien, Advents- und Shoppingreisen sowie Klassenfahrten.",
     "heroImageAlt": "Reisebus auf einer Bergstraße im Morgengrauen",
     "featuredTitle": "Ausgewählte Reisen",
     "featuredText": "Termine mit bestätigter Abfahrt und den letzten freien Plätzen.",
     "byMonthTitle": "Reisen nach Monat",
-    "popularLinesTitle": "Beliebte Linien",
-    "popularLinesText": "Regelmäßige Abfahrten ab Sarajevo und Zenica.",
+    "popularLinesTitle": "Regelmäßige Abfahrten",
+    "popularLinesText": "Wöchentlicher Fahrplan ab Sarajevo und Zenica. Zeiten sind Abfahrten an der ersten Haltestelle.",
     "schoolTitle": "Klassenfahrten",
     "schoolText": "Programme für Grund- und weiterführende Schulen, lizenzierte Reiseleiter, Busse mit Sicherheitsgurten und Fahrtenschreiber. Ihr Angebot erhalten Sie innerhalb von 24 Stunden.",
     "schoolCta": "Angebot anfordern",
@@ -210,6 +213,14 @@
       "utaLabel": "Verband der Reisebüros",
       "rating": "{rating} / 5",
       "ratingLabel": "{count} Google-Bewertungen"
+    },
+    "quickRoutes": "Oft gesucht:",
+    "board": {
+      "time": "Abfahrt",
+      "route": "Strecke",
+      "days": "Tage",
+      "price": "Preis",
+      "allLines": "Alle Linien"
     }
   },
   "newsletter": {
@@ -242,7 +253,8 @@
     "international": "International",
     "resultsFor": "Ergebnisse für {from} → {to}",
     "runsOnDate": "Fährt am gewählten Datum",
-    "notOnDate": "Fährt nicht am gewählten Datum"
+    "notOnDate": "Fährt nicht am gewählten Datum",
+    "clearSearch": "Suche zurücksetzen"
   },
   "line": {
     "timetable": "Fahrplan",

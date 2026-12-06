@@ -23,10 +23,13 @@ type Props = {
     nextDates: string[];
   };
   date?: string;
+  /** Iz pretrage: datum povratka i broj putnika idu dalje u formu za kartu */
+  returnDate?: string;
+  passengers?: number;
   compact?: boolean;
 };
 
-export function LineCard({ line, match, date, compact = false }: Props) {
+export function LineCard({ line, match, date, returnDate, passengers, compact = false }: Props) {
   const t = useTranslations("lines");
   const tl = useTranslations("line");
   const tc = useTranslations("common");
@@ -37,64 +40,62 @@ export function LineCard({ line, match, date, compact = false }: Props) {
   const to = match?.toStop ?? (direction === "outbound" ? line.to : line.from);
   const query = new URLSearchParams({ smjer: direction === "inbound" ? "povratak" : "polazak" });
   if (date) query.set("datum", date);
+  if (returnDate) query.set("povratak", returnDate);
+  if (passengers && passengers > 1) query.set("putnika", String(passengers));
   const href = `/linije/${line.slug}?${query}`;
 
   return (
-    <article className="group relative flex flex-col rounded-2xl bg-card p-4 shadow-card ring-1 ring-border/60 transition hover:shadow-lift sm:p-5">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="mb-1 flex items-center gap-1 text-base" aria-label={tl("countries")}>
+    <article className="group relative grid grid-cols-[minmax(0,1fr)_auto] rounded-lg bg-card ring-1 ring-border transition-colors hover:ring-navy-900">
+      <div className="flex min-w-0 flex-col p-4 sm:p-5">
+        <div className="flex items-center gap-2">
+          <p className="flex items-center gap-1 text-base" aria-label={tl("countries")}>
             {line.countries.map((c) => (
               <Flag key={c} country={c} />
             ))}
           </p>
-          <h3 className="flex flex-wrap items-center gap-x-2 text-lg leading-tight font-bold">
-            <Link href={href} className="after:absolute after:inset-0">
-              {from}
-              <ArrowRight className="mx-1.5 inline size-4 text-biss-600" aria-hidden="true" />
-              <span className="sr-only"> – </span>
-              {to}
-            </Link>
-          </h3>
-          {match && (match.fromStop !== dir.from || match.toStop !== (direction === "outbound" ? line.to : line.from)) && (
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              {tl("route")}: {line.from} – {line.to}
-            </p>
-          )}
+          <span className="font-mono text-[0.7rem] font-medium tracking-wide text-muted-foreground uppercase">
+            {line.type === "international" ? t("international") : t("domestic")}
+          </span>
         </div>
-        <span
-          className={cn(
-            "shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold",
-            line.type === "international" ? "bg-navy-50 text-navy-800" : "bg-sand-100 text-navy-800",
-          )}
-        >
-          {line.type === "international" ? t("international") : t("domestic")}
-        </span>
+        <h3 className="mt-1.5 text-xl leading-tight">
+          <Link href={href} className="after:absolute after:inset-0">
+            {from}
+            <ArrowRight className="mx-1.5 inline size-4 text-biss-600" aria-hidden="true" />
+            <span className="sr-only"> – </span>
+            {to}
+          </Link>
+        </h3>
+        {match && (match.fromStop !== dir.from || match.toStop !== (direction === "outbound" ? line.to : line.from)) && (
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            {tl("route")}: {line.from} – {line.to}
+          </p>
+        )}
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5">
+            <Clock className="size-4" aria-hidden="true" />
+            <span className="font-mono font-semibold tabular text-navy-900">{match?.departureTime ?? dir.departureTime}</span>
+            {match?.arrivalTime && <span className="font-mono tabular">→ {match.arrivalTime}</span>}
+            {!match && <span>· {tl("durationApprox", { hours: line.durationHours })}</span>}
+          </span>
+          {!compact && <WeekdayDots days={dir.days} />}
+        </div>
+
+        {match?.runsOnDate !== undefined && date && (
+          <p className={cn("mt-2 inline-flex items-center gap-1.5 text-sm font-medium", match.runsOnDate ? "text-ok-700" : "text-warn-700")}>
+            {match.runsOnDate ? <CalendarCheck className="size-4" aria-hidden="true" /> : <CalendarX className="size-4" aria-hidden="true" />}
+            {match.runsOnDate ? t("runsOnDate") : t("notOnDate")}
+            {!match.runsOnDate && match.nextDates[0] && <> · {formatDate(match.nextDates[0], locale, "weekday")}</>}
+          </p>
+        )}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5">
-          <Clock className="size-4" aria-hidden="true" />
-          <span className="font-semibold text-navy-900">{match?.departureTime ?? dir.departureTime}</span>
-          {match?.arrivalTime && <>→ {match.arrivalTime}</>}
-          {!match && <span>· {tl("durationApprox", { hours: line.durationHours })}</span>}
-        </span>
-        {!compact && <WeekdayDots days={dir.days} />}
-      </div>
-
-      {match?.runsOnDate !== undefined && date && (
-        <p className={cn("mt-2 inline-flex items-center gap-1.5 text-sm font-medium", match.runsOnDate ? "text-ok-700" : "text-warn-700")}>
-          {match.runsOnDate ? <CalendarCheck className="size-4" aria-hidden="true" /> : <CalendarX className="size-4" aria-hidden="true" />}
-          {match.runsOnDate ? t("runsOnDate") : t("notOnDate")}
-          {!match.runsOnDate && match.nextDates[0] && <> · {formatDate(match.nextDates[0], locale, "weekday")}</>}
-        </p>
-      )}
-
-      <div className="mt-auto flex items-end justify-between pt-4">
-        <span className="text-sm text-muted-foreground">{tc("oneWay")}</span>
+      {/* Kupon karte: cijena odvojena perforacijom */}
+      <div className="ticket-perf flex w-28 flex-col items-end justify-between p-4 text-right sm:w-32 sm:p-5">
+        <span className="text-xs text-muted-foreground">{tc("oneWay")}</span>
         <span>
-          <span className="mr-1 text-xs text-muted-foreground">{tc("from")}</span>
-          <Price km={line.prices.oneWay} className="font-heading text-xl font-extrabold text-navy-900" />
+          <span className="block text-xs text-muted-foreground">{tc("from")}</span>
+          <Price km={line.prices.oneWay} className="font-mono text-xl font-semibold tabular text-navy-900" />
         </span>
       </div>
     </article>

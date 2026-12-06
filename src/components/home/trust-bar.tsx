@@ -1,28 +1,28 @@
 import { useTranslations } from "next-intl";
-import { Award, Bus, CalendarClock, ShieldCheck, Star } from "lucide-react";
+import { Star } from "lucide-react";
 
+/** Tamnoplava traka ispod crvene (kao pruge na autobusu): činjenice u jednom redu, bez ikonica u kockicama. */
 export function TrustBar({ rating, count }: { rating: number; count: number }) {
   const t = useTranslations("home.trust");
   const items = [
-    { Icon: CalendarClock, value: t("since"), label: t("sinceLabel") },
-    { Icon: Bus, value: t("buses"), label: t("busesLabel") },
-    { Icon: ShieldCheck, value: t("iso"), label: t("isoLabel") },
-    { Icon: Award, value: t("uta"), label: t("utaLabel") },
-    { Icon: Star, value: t("rating", { rating: rating.toLocaleString("bs-BA") }), label: t("ratingLabel", { count }) },
+    `${t("since")} ${t("sinceLabel")}`,
+    `${t("buses")} ${t("busesLabel")}`,
+    t("iso"),
+    `${t("uta")} — ${t("utaLabel")}`,
   ];
   return (
-    <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-border/70 ring-1 ring-border/70 sm:grid-cols-3 lg:grid-cols-5">
-      {items.map(({ Icon, value, label }, i) => (
-        <li key={i} className={`flex items-center gap-3 bg-white p-4 ${i === 4 ? "col-span-2 sm:col-span-1" : ""}`}>
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-800">
-            <Icon className="size-5" aria-hidden="true" />
-          </span>
-          <span className="leading-tight">
-            <span className="block font-heading font-bold text-navy-900">{value}</span>
-            <span className="text-sm text-muted-foreground">{label}</span>
-          </span>
+    <div className="bg-navy-950 text-white">
+      <ul className="container-page grid grid-cols-2 gap-x-4 gap-y-1.5 py-3 font-mono text-xs tracking-wide uppercase sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:text-[0.8rem]">
+        {items.map((label) => (
+          <li key={label} className="flex items-center gap-6 sm:[&:not(:first-child)]:before:text-white/40 sm:[&:not(:first-child)]:before:content-['/']">
+            {label}
+          </li>
+        ))}
+        <li className="col-span-2 flex items-center gap-1.5 sm:ml-auto">
+          <Star className="size-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+          {t("rating", { rating: rating.toLocaleString("bs-BA") })} · {t("ratingLabel", { count })}
         </li>
-      ))}
-    </ul>
+      </ul>
+    </div>
   );
 }

@@ -60,7 +60,7 @@ export default async function TripsPage({ params, searchParams }: PageProps<"/[l
     <>
       <PageHeader title={t("title")} intro={t("intro")} crumbs={[{ label: tn("trips") }]} locale={locale}>
         {state.q && (
-          <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-navy-50 px-3 py-1 text-sm">
+          <p className="mt-4 inline-flex items-center gap-2 rounded-sm bg-navy-50 px-3 py-1 text-sm">
             „{state.q}“
             <Link href="/putovanja" className="font-semibold underline">
               ×
@@ -78,7 +78,7 @@ export default async function TripsPage({ params, searchParams }: PageProps<"/[l
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl border border-dashed bg-white p-6 text-center sm:p-10">
+            <div className="rounded-lg border border-dashed bg-white p-6 text-center sm:p-10">
               <SearchX className="mx-auto size-10 text-navy-600" aria-hidden="true" />
               <h2 className="mt-3 text-xl font-bold">{t("emptyTitle")}</h2>
               <p className="mx-auto mt-2 max-w-md text-muted-foreground">{t("emptyText")}</p>

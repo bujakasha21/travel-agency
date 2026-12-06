@@ -77,7 +77,7 @@ export function BusRentalForm() {
         <Textarea rows={3} {...register("note")} />
       </Field>
       {formError && (
-        <p role="alert" className="rounded-xl bg-biss-50 p-3 text-sm font-medium text-biss-700">
+        <p role="alert" className="rounded-md bg-biss-50 p-3 text-sm font-medium text-biss-700">
           {formError}
         </p>
       )}

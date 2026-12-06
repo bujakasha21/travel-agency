@@ -28,7 +28,7 @@ export default async function NotFound() {
       <ul className="mt-3 flex flex-wrap justify-center gap-2">
         {popular.map((p) => (
           <li key={p.href}>
-            <Link href={p.href} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 font-medium text-navy-900 ring-1 ring-border hover:ring-navy-700">
+            <Link href={p.href} className="inline-flex min-h-11 items-center rounded-sm bg-white px-4 font-medium text-navy-900 ring-1 ring-border hover:ring-navy-700">
               {p.label}
             </Link>
           </li>

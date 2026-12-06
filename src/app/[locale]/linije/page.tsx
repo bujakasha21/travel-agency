@@ -31,6 +31,8 @@ export default async function LinesPage({ params, searchParams }: PageProps<"/[l
   const from = str(sp.od).slice(0, 60);
   const to = str(sp.do).slice(0, 60);
   const date = /^\d{4}-\d{2}-\d{2}$/.test(str(sp.datum)) ? str(sp.datum) : "";
+  const returnDate = /^\d{4}-\d{2}-\d{2}$/.test(str(sp.povratak)) && str(sp.povratak) > date ? str(sp.povratak) : "";
+  const passengers = Math.min(9, Math.max(1, Number.parseInt(str(sp.putnika), 10) || 1));
   const searching = Boolean(from || to);
 
   const [places, all, matches] = await Promise.all([
@@ -44,7 +46,7 @@ export default async function LinesPage({ params, searchParams }: PageProps<"/[l
     <>
       <PageHeader title={t("title")} intro={t("intro")} crumbs={[{ label: tn("lines") }]} locale={locale} />
       <div className="container-page py-8">
-        <LinesFilter places={places} type={type} from={from} to={to} date={date} />
+        <LinesFilter places={places} type={type} from={from} to={to} date={date} returnDate={returnDate} passengers={passengers} />
 
         <section id="rezultati" aria-live="polite" className="mt-8 scroll-mt-24">
           {searching ? (
@@ -53,11 +55,11 @@ export default async function LinesPage({ params, searchParams }: PageProps<"/[l
               {filteredMatches.length ? (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {filteredMatches.map((m) => (
-                    <LineCard key={`${m.line.slug}-${m.direction}`} line={m.line} match={m} date={date || undefined} />
+                    <LineCard key={`${m.line.slug}-${m.direction}`} line={m.line} match={m} date={date || undefined} returnDate={returnDate || undefined} passengers={passengers} />
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-dashed bg-white p-8 text-center">
+                <div className="rounded-lg border border-dashed bg-white p-8 text-center">
                   <p className="text-lg font-semibold text-navy-900">{t("noResults")}</p>
                   <p className="mt-1 text-muted-foreground">{t("noResultsHint")}</p>
                   <Button asChild className="mt-4">
@@ -76,7 +78,7 @@ export default async function LinesPage({ params, searchParams }: PageProps<"/[l
         </section>
 
         <section className="mt-12 grid gap-4 md:grid-cols-2" aria-label={t("flixTitle")}>
-          <div className="flex gap-4 rounded-2xl bg-[#73d700]/10 p-6 ring-1 ring-[#73d700]/40">
+          <div className="flex gap-4 rounded-lg bg-[#73d700]/10 p-6 ring-1 ring-[#73d700]/40">
             <Ticket className="size-8 shrink-0 text-[#3d7a00]" aria-hidden="true" />
             <div>
               <h2 className="text-lg font-bold">{t("flixTitle")}</h2>
@@ -88,7 +90,7 @@ export default async function LinesPage({ params, searchParams }: PageProps<"/[l
               </Button>
             </div>
           </div>
-          <div className="flex gap-4 rounded-2xl bg-navy-50 p-6 ring-1 ring-navy-100">
+          <div className="flex gap-4 rounded-lg bg-navy-50 p-6 ring-1 ring-navy-100">
             <Plane className="size-8 shrink-0 text-navy-700" aria-hidden="true" />
             <div>
               <h2 className="text-lg font-bold">{t("airTitle")}</h2>
