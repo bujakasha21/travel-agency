@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Samo svijetla tema: dark: varijante važe samo unutar .dark (koja se ne koristi), ne po postavci sistema. */
+@custom-variant dark (&:is(.dark *));
+
 /*
  * Biss Tours — dizajn tokeni.
  * Neutralna topla osnova, tamnoplava za tekst, Biss crvena SAMO za glavne akcije i oznake.

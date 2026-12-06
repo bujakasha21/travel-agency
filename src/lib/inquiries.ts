@@ -33,9 +33,10 @@ async function readAll(): Promise<Stored[]> {
 }
 
 /** Broj upita u obliku BT-2026-0042. */
-async function nextId(existing: number) {
+async function nextId(existing: number, sequential: boolean) {
   const year = new Date().getFullYear();
-  const seq = existing > 0 ? existing + 1 : Math.floor(Math.random() * 9000) + 1000;
+  // Bez baze u Resend režimu nemamo brojač, pa je broj nasumičan (TODO: sekvenca iz baze)
+  const seq = sequential ? existing + 1 : Math.floor(Math.random() * 9000) + 1000;
   return `BT-${year}-${String(seq).padStart(4, "0")}`;
 }
 
@@ -51,12 +52,12 @@ function toText(kind: InquiryKind, id: string, data: Record<string, unknown>) {
  * TODO: kad dođe CMS/baza, upite snimati u kolekciju "inquiries" (i dalje slati mejl).
  */
 export async function saveInquiry(kind: InquiryKind, data: Record<string, unknown>, locale: string) {
-  const all = await readAll();
-  const id = await nextId(all.length);
-  const record: Stored = { id, kind, createdAt: new Date().toISOString(), locale, data };
-
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.INQUIRY_EMAIL;
+  const all = await readAll();
+  const id = await nextId(all.length, !(apiKey && to));
+  const record: Stored = { id, kind, createdAt: new Date().toISOString(), locale, data };
+
   if (apiKey && to) {
     const resend = new Resend(apiKey);
     const replyTo = typeof data.email === "string" && data.email ? data.email : undefined;

@@ -116,12 +116,13 @@ export type LineMatch = {
   nextDates: string[];
 };
 
-function stopMatches(stopName: string, q: string, line: BusLine, isTerminal: boolean) {
+function stopMatches(stopName: string, q: string, line: BusLine) {
   const n = normalize(stopName);
   const nq = normalize(q);
-  if (n.includes(nq) || nq.includes(n.split(" (")[0])) return true;
-  // aliasi (npr. "Wien" → Beč) važe za krajnju stanicu
-  return isTerminal && line.aliases.some((a) => normalize(a) === nq || normalize(a).includes(nq));
+  if (!nq) return false;
+  if (n.includes(nq) || nq === n.split(" (")[0]) return true;
+  // aliasi (npr. "Wien" → Beč, "Njemačka" → Frankfurt) važe samo za krajnju destinaciju linije
+  return normalize(stopName) === normalize(line.to) && line.aliases.some((a) => normalize(a).includes(nq));
 }
 
 /**
@@ -144,10 +145,10 @@ export async function searchLines(
       const timeKey = direction === "outbound" ? "timeOutbound" : "timeInbound";
       const served = ordered.filter((s) => s[timeKey] !== null && !s.isBorder);
       const last = served.length - 1;
-      const fromIdx = f ? served.findIndex((s, i) => i < last && stopMatches(s.name, f, line, i === 0)) : 0;
+      const fromIdx = f ? served.findIndex((s, i) => i < last && stopMatches(s.name, f, line)) : 0;
       if (fromIdx < 0) continue;
       const toIdx = t
-        ? served.findIndex((s, i) => i > fromIdx && stopMatches(s.name, t, line, i === last))
+        ? served.findIndex((s, i) => i > fromIdx && stopMatches(s.name, t, line))
         : last;
       if (toIdx < 0) continue;
       // Bez "od" a sa "do": samo smjer u kojem je "do" iza polazne stanice — već osigurano.

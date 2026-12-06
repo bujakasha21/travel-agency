@@ -40,27 +40,29 @@ export function toISODate(date: Date) {
   return `${y}-${m}-${d}`;
 }
 
-export function formatDate(iso: string, locale: Locale, pattern = "d. MMMM yyyy.") {
-  const p =
-    locale === "en" ? pattern.replace("d. MMMM yyyy.", "d MMMM yyyy").replace("d. MMM", "d MMM") : pattern;
-  return dfFormat(parseISODate(iso), p, { locale: dateLocales[locale] });
+const DATE_PATTERNS = {
+  long: { bs: "d. MMMM yyyy.", en: "d MMMM yyyy", de: "d. MMMM yyyy" },
+  short: { bs: "d. M. yyyy.", en: "d MMM yyyy", de: "dd.MM.yyyy" },
+  weekday: { bs: "EEE, d. MMM", en: "EEE d MMM", de: "EEE, d. MMM" },
+  weekdayLong: { bs: "EEEE, d. MMMM yyyy.", en: "EEEE d MMMM yyyy", de: "EEEE, d. MMMM yyyy" },
+  dayMonth: { bs: "d. MMM", en: "d MMM", de: "d. MMM" },
+} as const;
+export type DateStyle = keyof typeof DATE_PATTERNS;
+
+export function formatDate(iso: string, locale: Locale, style: DateStyle = "long") {
+  return dfFormat(parseISODate(iso), DATE_PATTERNS[style][locale], { locale: dateLocales[locale] });
 }
 
-/** "11.–12. 12. 2026." za višednevna putovanja. */
+/** Raspon datuma putovanja: bs "11.–12. dec 2026.", en "11–12 Dec 2026", de "11.–12. Dez. 2026". */
 export function formatDateRange(startISO: string, days: number, locale: Locale) {
+  const loc = dateLocales[locale];
   const start = parseISODate(startISO);
-  if (days <= 1) return formatDate(startISO, locale, "EEE, d. MMM yyyy.");
+  const yearSuffix = locale === "bs" ? "." : "";
+  if (days <= 1) return `${formatDate(startISO, locale, "weekday")} ${start.getFullYear()}${yearSuffix}`;
   const end = new Date(start);
   end.setDate(end.getDate() + days - 1);
-  const loc = dateLocales[locale];
-  if (locale === "en") {
-    const sameMonth = start.getMonth() === end.getMonth();
-    return sameMonth
-      ? `${dfFormat(start, "d", { locale: loc })}–${dfFormat(end, "d MMM yyyy", { locale: loc })}`
-      : `${dfFormat(start, "d MMM", { locale: loc })} – ${dfFormat(end, "d MMM yyyy", { locale: loc })}`;
-  }
-  const sameMonth = start.getMonth() === end.getMonth();
-  return sameMonth
-    ? `${dfFormat(start, "d.", { locale: loc })}–${dfFormat(end, "d. MMM yyyy.", { locale: loc })}`
-    : `${dfFormat(start, "d. MMM", { locale: loc })} – ${dfFormat(end, "d. MMM yyyy.", { locale: loc })}`;
+  const dot = locale === "en" ? "" : ".";
+  const endStr = `${dfFormat(end, locale === "en" ? "d MMM yyyy" : "d. MMM yyyy", { locale: loc })}${yearSuffix}`;
+  if (start.getMonth() === end.getMonth()) return `${start.getDate()}${dot}–${endStr}`;
+  return `${dfFormat(start, locale === "en" ? "d MMM" : "d. MMM", { locale: loc })} – ${endStr}`;
 }

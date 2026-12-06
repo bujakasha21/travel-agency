@@ -35,7 +35,7 @@ export const ticketSchema = z
     note: z.string().max(1000).optional(),
     ...contactFields,
   })
-  .refine((v) => v.adults + v.children + v.seniors + v.students > 0, { message: "min", path: ["adults"] })
+  .refine((v) => v.adults + v.children + v.seniors + v.students > 0, { message: "passengers", path: ["adults"] })
   .refine((v) => v.tripType === "oneWay" || !v.returnDate || v.returnDate > v.date, {
     message: "dateAfter",
     path: ["returnDate"],
