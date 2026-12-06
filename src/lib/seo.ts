@@ -19,12 +19,16 @@ export function alternates(locale: string, path: string): Metadata["alternates"]
   };
 }
 
+/** Generisana OG slika (src/app/api/og) za stranice bez vlastite fotografije. */
+export const ogImage = (title: string) => `/api/og?title=${encodeURIComponent(title)}`;
+
 /** Zajednički metadata blok za podstranice. */
 export function pageMeta(locale: string, path: string, title: string, description: string, image?: string): Metadata {
   return {
     title,
     description,
     alternates: alternates(locale, path),
-    openGraph: { title, description, url: localizedUrl(locale, path), images: image ? [{ url: image, width: 1200, height: 630 }] : undefined },
+    openGraph: { title, description, url: localizedUrl(locale, path), images: [{ url: image ?? ogImage(title), width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title, description, images: [image ?? ogImage(title)] },
   };
 }

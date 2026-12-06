@@ -46,8 +46,8 @@ export function Gallery({ images, title }: { images: Img[]; title: string }) {
               "group relative overflow-hidden bg-muted",
               i === 0 ? "aspect-[16/10] sm:row-span-2 sm:aspect-auto sm:min-h-[26rem]" : "hidden aspect-[16/10] sm:block sm:aspect-auto",
             )}
-            aria-label={`${t("openGallery")}: ${t("photo", { index: i + 1, total: count })} — ${img.alt}`}
           >
+            <span className="sr-only">{`${t("openGallery")}: ${t("photo", { index: i + 1, total: count })} — ${img.alt}`}</span>
             <Image
               src={img.src}
               alt=""

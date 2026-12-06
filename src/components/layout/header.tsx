@@ -14,6 +14,7 @@ import { ViberIcon } from "@/components/shared/icons";
 export async function Header() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("nav");
+  const tcm = await getTranslations("common");
   const th = await getTranslations("header");
   const offices = await getOffices(locale);
   const main = offices.find((o) => o.id === "sarajevo") ?? offices[0];
@@ -21,8 +22,9 @@ export async function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80">
       <div className="container-page flex h-16 items-center gap-4 lg:h-[4.5rem]">
-        <Link href="/" className="-m-1 rounded-xl p-1" aria-label="Biss Tours — početna">
+        <Link href="/" className="-m-1 rounded-xl p-1">
           <Logo />
+          <span className="sr-only"> — {tcm("home")}</span>
         </Link>
 
         <nav aria-label={t("mainNav")} className="ml-6 hidden lg:block">

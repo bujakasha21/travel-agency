@@ -58,3 +58,13 @@ Svaka odluka koju sam donio bez pitanja, s razlogom. Kad se nešto potvrdi s Bis
 43. **Panel se učitava tek na prvi klik** (`next/dynamic`), pa AI SDK ne ulazi u početni JS stranica. Razgovor ostaje dok korisnik navigira (komponenta je u layoutu), ali se ne čuva nakon osvježavanja stranice — namjerno, zbog privatnosti.
 44. **Rate limit 20 poruka / 10 min po IP-u u memoriji**; na Vercelu s više instanci zamijeniti s `@upstash/ratelimit` (napomena u `src/lib/rate-limit.ts` i ruti).
 45. **createInquiry** prolazi kroz istu `saveInquiry` funkciju kao forme (Resend ili `data/inquiries.json`), sa Zod validacijom imena i telefona. System prompt traži ime, telefon i potvrdu prije slanja.
+
+## SEO, prevodi, završetak
+
+46. **301 preusmjerenja** su u `src/lib/redirects.ts` sa `statusCode: 301`. Poznati slugovi idu na detalj, nepoznati na katalog s filterom (advent → `?vrsta=advent`, novembar/februar i `/aranzmani/<mjesec>/` → `?mjesec=N`). Stari URL-ovi sa završnom kosom crtom (`/sarajevo-frankfurt/`) prvo dobiju Nextov 308 na verziju bez kose crte, pa naš 301 — dva koraka, oba trajna; Google to prati bez gubitka. Stvarnu listu starih URL-ova treba izvući iz starog sitemapa i dopuniti `RENAMED_TRIPS`.
+47. **OG slike**: putovanja koriste svoju fotografiju (1200×630 Unsplash crop), ostale stranice generisanu sliku s naslovom (`/api/og`), umjesto file-based `opengraph-image` koji bi pregazio slike putovanja.
+48. **TravelAgency JSON-LD** (firma + poslovnice kao `department` s adresom, radnim vremenom i koordinatama) je na početnoj i kontaktu. `aggregateRating` se ne šalje dok su recenzije demo — lažna ocjena u strukturiranim podacima krši Google pravila.
+49. **robots.txt** u demo režimu zabranjuje sve; u produkciji zabranjuje `/api/` i `/sacuvano`. Sitemap ima jedan unos po stranici s hreflang alternativama, bez putovanja koja nemaju budućih termina.
+50. **Prevodi en/de** UI tekstova su mašinski (urađeni u ovom draftu, provjereni ključevi i ICU placeholderi). Sadržaj (putovanja, linije) ima en/de samo djelimično; ostalo pada na bosanski. Prije objave dati izvorni govornik da pregleda.
+51. **Lighthouse (mobilni, produkcijski build)**: Accessibility 100, Best Practices 100; SEO niži samo zbog namjernog `noindex` u demo režimu i canonicala na `NEXT_PUBLIC_SITE_URL`. Performance nije mjeren alatom u ovom draftu.
+52. **Screenshotovi** u `docs/screenshots/` su JPEG (sve stranice, desktop 1366 i mobilni 390), napravljeni Playwrightom nad produkcijskim buildom.

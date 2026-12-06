@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Mail, MapPin, MessageSquareText, Navigation, Phone } from "lucide-react";
 import { getOffices } from "@/lib/data";
 import type { Locale } from "@/i18n/routing";
+import { TravelAgencyLd } from "@/components/seo/travel-agency-ld";
 import { PageHeader, SectionHeading } from "@/components/shared/page-header";
 import { FacebookIcon, InstagramIcon, ViberIcon, WhatsAppIcon, YoutubeIcon } from "@/components/shared/icons";
 import { OfficeStatus } from "@/components/contact/office-status";
@@ -36,6 +37,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
 
   return (
     <>
+      <TravelAgencyLd locale={locale} />
       <PageHeader title={t("title")} intro={t("intro")} crumbs={[{ label: tn("contact") }]} locale={locale} />
 
       <section aria-label={tf("offices")} className="container-page grid gap-6 py-10 sm:py-14 lg:grid-cols-2">

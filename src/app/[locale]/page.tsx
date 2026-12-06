@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { getLines, getNews, getPlaces, getReviews, getTripFacets, getTrips } from "@/lib/data";
 import type { Locale } from "@/i18n/routing";
+import { TravelAgencyLd } from "@/components/seo/travel-agency-ld";
 import { img } from "@/content/images";
 import { SearchTabs } from "@/components/home/search-tabs";
 import { TrustBar } from "@/components/home/trust-bar";
@@ -48,6 +49,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
+      <TravelAgencyLd locale={locale} />
       {/* Hero */}
       <section className="relative isolate">
         <div className="absolute inset-0 -z-10 overflow-hidden">

@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { site } from "@/lib/site";
+import { ogImage } from "@/lib/seo";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { DemoBanner } from "@/components/layout/demo-banner";
@@ -35,7 +36,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     title: { default: `${t("siteName")} — ${t("tagline")}`, template: `%s | ${t("siteName")}` },
     description: t("defaultDescription"),
     applicationName: site.name,
-    openGraph: { siteName: site.name, type: "website", locale },
+    openGraph: { siteName: site.name, type: "website", locale, images: [{ url: ogImage(t("siteName")), width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image" },
     robots: site.demoData ? { index: false, follow: false } : undefined,
   };
 }
