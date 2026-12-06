@@ -15,7 +15,7 @@ export function useErrorText() {
   const t = useTranslations("forms.errors");
   return (msg?: string) => {
     if (!msg) return undefined;
-    return ["required", "email", "phone", "min", "max", "date", "consent", "dateAfter", "passengers"].includes(msg)
+    return ["required", "email", "phone", "min", "max", "date", "consent", "dateAfter", "passengers", "tooShort"].includes(msg)
       ? t(msg as "required")
       : t("required");
   };

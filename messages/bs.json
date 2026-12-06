@@ -49,7 +49,8 @@
     "pdf": "Program (PDF)",
     "pdfSoon": "PDF uskoro",
     "readMore": "Pročitaj više",
-    "breadcrumb": "Putanja"
+    "breadcrumb": "Putanja",
+    "faq": "Česta pitanja"
   },
   "nav": {
     "lines": "Linije",
@@ -402,7 +403,8 @@
       "date": "Izaberite datum.",
       "consent": "Potrebna je vaša saglasnost.",
       "dateAfter": "Datum povratka mora biti nakon polaska.",
-      "rateLimit": "Previše pokušaja. Pokušajte za nekoliko minuta."
+      "rateLimit": "Previše pokušaja. Pokušajte za nekoliko minuta.",
+      "tooShort": "Napišite malo više — najmanje 10 znakova."
     },
     "topic": "Tema",
     "topics": {
@@ -452,7 +454,8 @@
     "destinationSuggest": "Predložite nam",
     "durationDays": "Trajanje (dana)",
     "contactPerson": "Kontakt osoba",
-    "safetyNotes": "Napomene o sigurnosti"
+    "safetyNotes": "Napomene o sigurnosti",
+    "level": "Vrsta škole"
   },
   "rental": {
     "title": "Najam autobusa",
@@ -479,7 +482,9 @@
       "Iskusni vozači sa znanjem njemačkog i engleskog",
       "Licenca za međunarodni prevoz putnika",
       "Zamjensko vozilo u slučaju kvara"
-    ]
+    ],
+    "formIntro": "Javite nam relaciju, datum i broj putnika — ponudu s fiksnom cijenom šaljemo u roku od 24 sata radnim danom.",
+    "preferCall": "Radije razgovarate? Najam vodi poslovnica {city}."
   },
   "contact": {
     "title": "Kontakt",
@@ -499,18 +504,36 @@
     },
     "formTitle": "Pošaljite poruku",
     "license": "Licenca br. {no}",
-    "company": "Babić-Bisstours d.o.o. Zenica"
+    "company": "Babić-Bisstours d.o.o. Zenica",
+    "today": "danas",
+    "writeUs": "Pišite nam o ovome",
+    "mapLabel": "Mapa poslovnica Biss Tours u Sarajevu i Zenici"
   },
   "about": {
     "title": "O nama",
     "intro": "Biss Tours je porodična firma iz Zenice. Počeli smo 1991. s jednim autobusom, a danas vozimo 40 autobusa na linijama kroz BiH i Evropu.",
     "historyTitle": "Naša priča",
     "history": [
-      { "year": "1991", "text": "Osnivanje firme Babić-Bisstours u Zenici i prva linija prema Sarajevu." },
-      { "year": "1998", "text": "Prve međunarodne linije prema Njemačkoj i Austriji." },
-      { "year": "2008", "text": "Otvorena poslovnica u Sarajevu i linije prema Skandinaviji." },
-      { "year": "2016", "text": "Certifikat kvaliteta ISO 9001:2015 i članstvo u UTA." },
-      { "year": "2026", "text": "40 autobusa, redovne linije i stotine putovanja godišnje." }
+      {
+        "year": "1991",
+        "text": "Osnivanje firme Babić-Bisstours u Zenici i prva linija prema Sarajevu."
+      },
+      {
+        "year": "1998",
+        "text": "Prve međunarodne linije prema Njemačkoj i Austriji."
+      },
+      {
+        "year": "2008",
+        "text": "Otvorena poslovnica u Sarajevu i linije prema Skandinaviji."
+      },
+      {
+        "year": "2016",
+        "text": "Certifikat kvaliteta ISO 9001:2015 i članstvo u UTA."
+      },
+      {
+        "year": "2026",
+        "text": "40 autobusa, redovne linije i stotine putovanja godišnje."
+      }
     ],
     "numbersTitle": "Biss u brojkama",
     "numbers": {
@@ -525,10 +548,22 @@
     "groupTitle": "Biss grupa",
     "groupText": "Uz prevoz i turizam, porodica Babić vodi još nekoliko firmi u Zenici.",
     "group": {
-      "hotel": { "name": "Hotel BISS", "text": "Gradski hotel u Zenici sa restoranom i parkingom." },
-      "cleaning": { "name": "Hemijska čistiona", "text": "Hemijsko čišćenje odjeće, tepiha i posteljine." },
-      "service": { "name": "Autoservis i autodijelovi", "text": "Servis teretnih i putničkih vozila, originalni i zamjenski dijelovi." }
-    }
+      "hotel": {
+        "name": "Hotel BISS",
+        "text": "Gradski hotel u Zenici sa restoranom i parkingom."
+      },
+      "cleaning": {
+        "name": "Hemijska čistiona",
+        "text": "Hemijsko čišćenje odjeće, tepiha i posteljine."
+      },
+      "service": {
+        "name": "Autoservis i autodijelovi",
+        "text": "Servis teretnih i putničkih vozila, originalni i zamjenski dijelovi."
+      }
+    },
+    "isoText": "Certificiran sistem upravljanja kvalitetom za prevoz putnika i turističke usluge.",
+    "utaText": "Član Udruženja turističkih agencija BiH.",
+    "videoCta": "Pogledajte na YouTubeu"
   },
   "news": {
     "title": "Novosti",
@@ -540,7 +575,9 @@
       "firma": "Iz firme"
     },
     "published": "Objavljeno {date}",
-    "more": "Još novosti"
+    "more": "Još novosti",
+    "filterLabel": "Kategorije novosti",
+    "empty": "U ovoj kategoriji trenutno nema novosti."
   },
   "saved": {
     "title": "Sačuvana putovanja",
@@ -549,7 +586,8 @@
     "emptyCta": "Pogledaj putovanja",
     "add": "Sačuvaj putovanje",
     "remove": "Ukloni iz sačuvanih",
-    "storageError": "Vaš preglednik ne dozvoljava čuvanje podataka. Sačuvana putovanja neće ostati nakon zatvaranja."
+    "storageError": "Vaš preglednik ne dozvoljava čuvanje podataka. Sačuvana putovanja neće ostati nakon zatvaranja.",
+    "emptyHint": "Kliknite na srce na kartici putovanja i ono će se pojaviti ovdje."
   },
   "share": {
     "title": "Podijeli",
@@ -562,7 +600,11 @@
     "privacy": "Politika privatnosti",
     "cookies": "Politika kolačića",
     "draft": "Nacrt teksta — konačnu verziju dostavlja Biss Tours.",
-    "updated": "Zadnja izmjena: {date}"
+    "updated": "Zadnja izmjena: {date}",
+    "bsOnly": "Tekst je trenutno dostupan samo na bosanskom jeziku.",
+    "termsDescription": "Opšti uslovi putovanja Biss Toursa: prijava, plaćanje, otkaz, putni dokumenti i reklamacije.",
+    "privacyDescription": "Kako Biss Tours prikuplja, koristi i čuva lične podatke iz upita i rezervacija.",
+    "cookiesDescription": "Koje podatke sajt Biss Toursa čuva u pregledniku i kako promijeniti izbor."
   },
   "notFound": {
     "title": "Ova stranica je otišla na drugu liniju",
@@ -579,7 +621,12 @@
     "placeholder": "Napišite pitanje…",
     "send": "Pošalji",
     "welcome": "Zdravo! Pomažem oko linija, putovanja i ekskurzija Biss Toursa. Šta vas zanima?",
-    "suggestions": ["Šta imate za advent?", "Kad ide bus za Frankfurt?", "Ekskurzija za 8. razred", "Uslovi otkaza"],
+    "suggestions": [
+      "Šta imate za advent?",
+      "Kad ide bus za Frankfurt?",
+      "Ekskurzija za 8. razred",
+      "Uslovi otkaza"
+    ],
     "demoMode": "Asistent radi u demo režimu: odgovori dolaze iz pretrage po ključnim riječima.",
     "error": "Asistent trenutno ne odgovara. Pozovite nas ili pišite na Viber.",
     "rateLimited": "Previše poruka u kratkom vremenu. Pokušajte za nekoliko minuta.",

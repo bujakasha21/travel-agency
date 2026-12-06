@@ -89,7 +89,7 @@ export const schoolTrips: SchoolTrip[] = [
       },
     ],
     documents: { bs: "Đačka knjižica ili lična karta.", en: "Student booklet or ID card." },
-    images: [img.adriaticWalls, img.groupHikers],
+    images: [img.groupHikers, img.schoolBooks], // TODO: potvrditi s Biss — prave fotografije Mostara s ekskurzija
   },
   {
     ...base,
@@ -161,7 +161,7 @@ export const schoolTrips: SchoolTrip[] = [
       bs: "Važeći pasoš ili lična karta i saglasnost roditelja ovjerena kod notara.",
       en: "Valid passport or ID card and notarised parental consent.",
     },
-    images: [img.groupHikers, img.classroom],
+    images: [img.schoolBooks, img.groupHikers], // TODO: potvrditi s Biss — prave fotografije Zagreba s ekskurzija
   },
   {
     ...base,

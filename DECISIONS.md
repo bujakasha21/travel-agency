@@ -31,3 +31,19 @@ Svaka odluka koju sam donio bez pitanja, s razlogom. Kad se nešto potvrdi s Bis
 22. **Ekskurzije nemaju termine** (dogovaraju se sa školom) i cijena je uvijek "na upit".
 23. **Vozni park** (4 tipa, ukupno 40 vozila) i **Google recenzije** (4,7 / 412) su izmišljeni za demo.
 24. **Brojevi licenci poslovnica** nisu bili poznati — `TODO-SA-0000` / `TODO-ZE-0000`.
+
+## UI i stranice
+
+25. **/linije, /putovanja i /novosti su dinamičke** (čitaju `searchParams` na serveru, filteri su u URL-u i dijele se linkom). Detalji linija, putovanja i novosti su statički (`generateStaticParams`).
+26. **Newsletter je samo u footeru**, ne i kao posebna sekcija na početnoj — bio bi dvaput jedan ispod drugog.
+27. **Sticky panel za rezervaciju** na desktopu ima `max-height` i vlastiti scroll, jer forma s putnicima bude viša od ekrana pa dugme "Dalje" ne bi bilo dostupno.
+28. **CSS varijabla `--sticky-bar`**: mobilna traka za rezervaciju upisuje svoju visinu, pa se plutajuće dugme AI asistenta podigne iznad nje.
+29. **`@custom-variant dark` je vezan za klasu `.dark`** (koja se ne koristi), da sistemski tamni režim ne bi primijenio shadcn `dark:` stilove na svijetli sajt.
+30. **Ekskurzije**: tabovi Osnovne/Srednje su na klijentu (oba sadržaja su u HTML-u radi SEO-a). "Zatraži ponudu" na kartici upisuje destinaciju i vrstu škole u formu ispod, bez ponovnog učitavanja. PDF programa je onemogućeno dugme "PDF uskoro" dok Biss ne dostavi fajlove.
+31. **Kontakt**: "Sada otvoreno/zatvoreno" se računa u pregledniku po sarajevskom vremenu (server ne renderuje status, da keširan HTML ne laže). Linkovi "Pišite nam o ovome" upisuju `?tema=` i biraju temu u formi. Reklamacije idu na poseban broj 062 808 962 (sa starog sajta).
+32. **Mape** su OpenStreetMap preko Leafleta, učitane tek na klijentu; rute na mapi linija su prave linije između stanica, ne stvarni put.
+33. **YouTube na O nama** je link-kartica, ne ugrađeni iframe — nema kolačića trećih strana prije klika. ID promotivnog videa treba dobiti od Bissa.
+34. **Pravni tekstovi** (/uslovi, /privatnost, /kolacici) su moj nacrt na bosanskom s jasnom oznakom "Nacrt teksta". En/de prikazuju bosanski tekst uz napomenu — pravne tekstove treba prevesti pravnik, ne mašina.
+35. **Sačuvano**: lista se čita iz localStorage samo na klijentu (skeleton dok se ne učita); ako preglednik ne dozvoljava localStorage, prikazuje se upozorenje. Stranica je `noindex`.
+36. **404**: svaka nepoznata adresa pod jezikom ide kroz `[...rest]` na lokalizovanu 404 s pretragom. Ako upit liči na grad s neke linije, pretraga vodi na /linije, inače na /putovanja.
+37. **Fotografije ekskurzija za Mostar i Zagreb** su generičke (grupa, knjige) jer Unsplash nema provjerene fotografije tih mjesta koje sam mogao potvrditi — bolje generička nego pogrešna slika.

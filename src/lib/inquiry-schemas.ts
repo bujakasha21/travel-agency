@@ -89,7 +89,7 @@ export type RentalInput = z.infer<typeof rentalSchema>;
 export const generalSchema = z.object({
   topic: z.enum(["ticket", "trip", "school", "rental", "complaint", "other"]),
   office: z.enum(["sarajevo", "zenica"]),
-  message: z.string().trim().min(10, "min").max(2000, "max"),
+  message: z.string().trim().min(10, "tooShort").max(2000, "max"),
   ...contactFields,
 });
 export type GeneralInput = z.infer<typeof generalSchema>;
