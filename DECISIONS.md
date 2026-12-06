@@ -47,3 +47,14 @@ Svaka odluka koju sam donio bez pitanja, s razlogom. Kad se nešto potvrdi s Bis
 35. **Sačuvano**: lista se čita iz localStorage samo na klijentu (skeleton dok se ne učita); ako preglednik ne dozvoljava localStorage, prikazuje se upozorenje. Stranica je `noindex`.
 36. **404**: svaka nepoznata adresa pod jezikom ide kroz `[...rest]` na lokalizovanu 404 s pretragom. Ako upit liči na grad s neke linije, pretraga vodi na /linije, inače na /putovanja.
 37. **Fotografije ekskurzija za Mostar i Zagreb** su generičke (grupa, knjige) jer Unsplash nema provjerene fotografije tih mjesta koje sam mogao potvrditi — bolje generička nego pogrešna slika.
+
+## AI asistent
+
+38. **Vercel AI SDK 7** (`ai` 7.1, `@ai-sdk/anthropic` 4, `@ai-sdk/react` 4) kako traži specifikacija; model iz `ANTHROPIC_MODEL` (podrazumijevano `claude-sonnet-5-5`). Ne šaljem `temperature` ni prisilni `tool_choice` — Sonnet 5.5 ih odbija (400). `stopWhen: stepCountIs(6)`, `maxOutputTokens: 2000`.
+39. **Alati vraćaju kompaktne podatke + relativne linkove** (`/putovanja/…`, `/en/linije/…`), čitaju samo preko `data.ts`. System prompt traži da uz svaku činjenicu ide link iz rezultata alata.
+40. **Linkovi u odgovoru asistenta** se renderuju samo ako počinju sa `/` (stranice sajta) — model ne može ubaciti vanjski link. Markdown je minimalan vlastiti parser (linkovi, bold, kurziv, liste) umjesto biblioteke.
+41. **Kartice** (putovanja, linije, poslovnice, potvrda upita) se crtaju iz `output` alata, ne iz teksta modela — cijene i datumi u kartici uvijek dolaze iz podataka.
+42. **Demo režim** (bez `ANTHROPIC_API_KEY`): prepoznaje ključne riječi na bs/en/de i poziva iste alate preko `createUIMessageStream`, pa UI izgleda isto kao s modelom; odgovor je jasno označen kao demo.
+43. **Panel se učitava tek na prvi klik** (`next/dynamic`), pa AI SDK ne ulazi u početni JS stranica. Razgovor ostaje dok korisnik navigira (komponenta je u layoutu), ali se ne čuva nakon osvježavanja stranice — namjerno, zbog privatnosti.
+44. **Rate limit 20 poruka / 10 min po IP-u u memoriji**; na Vercelu s više instanci zamijeniti s `@upstash/ratelimit` (napomena u `src/lib/rate-limit.ts` i ruti).
+45. **createInquiry** prolazi kroz istu `saveInquiry` funkciju kao forme (Resend ili `data/inquiries.json`), sa Zod validacijom imena i telefona. System prompt traži ime, telefon i potvrdu prije slanja.

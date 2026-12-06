@@ -9,6 +9,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { DemoBanner } from "@/components/layout/demo-banner";
 import { CookieBanner } from "@/components/layout/cookie-banner";
+import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { CurrencyProvider } from "@/components/providers/currency-provider";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -62,6 +63,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               {children}
             </main>
             <Footer />
+            <ChatLauncher />
             <CookieBanner />
             <Toaster position="top-center" />
           </CurrencyProvider>
