@@ -15,7 +15,7 @@ export function WeekdayDots({ days, className }: { days: Weekday[]; className?: 
           key={d}
           aria-hidden="true"
           className={cn(
-            "inline-flex h-6 min-w-7 items-center justify-center rounded-sm px-1 font-mono text-[0.7rem] font-medium uppercase",
+            "inline-flex h-6 min-w-7 items-center justify-center rounded-sm px-1 text-[0.7rem] font-medium uppercase",
             days.includes(d) ? "bg-navy-900 text-white" : "text-navy-600/60 ring-1 ring-inset ring-sand-200",
           )}
         >

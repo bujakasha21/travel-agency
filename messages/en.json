@@ -191,10 +191,10 @@
     "heroEyebrow": "On the road with you since 1991",
     "heroTitle": "Bus tickets and trips from Bosnia and Herzegovina",
     "heroText": "Scheduled lines to Germany, Austria, Sweden and Croatia, Advent and shopping trips, and school tours.",
-    "heroImageAlt": "Coach on a mountain road at dawn",
+    "heroImageAlt": "Biss-Tours coach parked by a lakeshore, autumn trees and blue sky",
     "featuredTitle": "Featured trips",
     "featuredText": "Dates with confirmed departures and the last available seats.",
-    "byMonthTitle": "Trips by month",
+    "byMonthTitle": "Where to go, month by month",
     "popularLinesTitle": "Regular departures",
     "popularLinesText": "Weekly timetable from Sarajevo and Zenica. Times are departures from the first stop.",
     "schoolTitle": "School trips",
@@ -216,12 +216,18 @@
     },
     "quickRoutes": "Popular:",
     "board": {
-      "time": "Departs",
+      "time": "departs",
       "route": "Route",
       "days": "Days",
       "price": "Fare",
-      "allLines": "All lines"
-    }
+      "allLines": "All lines",
+      "eyebrow": "Timetable"
+    },
+    "slogan": "Journeys to remember",
+    "byMonthEyebrow": "Travel calendar",
+    "byMonthText": "Pick a month and see every departure — from Advent markets to summer getaways.",
+    "byMonthCount": "{count, plural, one {# trip} other {# trips}}",
+    "byMonthMore": "More months:"
   },
   "newsletter": {
     "title": "Be the first to hear about new trips",

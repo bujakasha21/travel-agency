@@ -15,10 +15,11 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <div className="border-b-4 border-biss-600 bg-white">
+    <div className="border-b bg-white">
       <div className="container-page py-8 sm:py-10">
         <Breadcrumbs items={crumbs} locale={locale} />
-        <h1 className="mt-4 text-4xl leading-none sm:text-5xl">{title}</h1>
+        <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{title}</h1>
+        <span className="mt-4 block h-1 w-14 rounded-full bg-biss-600" aria-hidden="true" />
         {intro && <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
         {children}
       </div>
@@ -40,7 +41,7 @@ export function SectionHeading({
   eyebrow?: string;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 border-t-2 border-navy-900 pt-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
         <h2 id={id} className="text-3xl leading-none sm:text-4xl">

@@ -58,6 +58,10 @@ const MONTHS: Record<string, number> = {
 const r = (source: string, destination: string): Redirect => ({ source, destination, statusCode: 301 });
 
 export const legacyRedirects: Redirect[] = [
+  // Njemačka verzija ukinuta (odluka 59): /de/* → engleska
+  r("/de", "/en"),
+  r("/de/:path*", "/en/:path*"),
+
   // Linije: /sarajevo-frankfurt → /linije/sarajevo-frankfurt
   ...LINE_SLUGS.map((s) => r(`/${s}`, `/linije/${s}`)),
 

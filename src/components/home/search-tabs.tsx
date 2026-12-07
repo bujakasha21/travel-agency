@@ -34,7 +34,7 @@ export function SearchTabs({ places, months, className }: { places: string[]; mo
   };
 
   const cell = "relative flex min-w-0 flex-col justify-center px-4 py-2.5 focus-within:bg-sand-50";
-  const label = "font-mono text-[0.7rem] font-medium tracking-wide text-muted-foreground uppercase";
+  const label = "text-[0.7rem] font-medium tracking-wide text-muted-foreground uppercase";
   const field = "h-9 w-full min-w-0 appearance-none bg-transparent text-lg font-semibold text-navy-900 outline-none placeholder:font-normal placeholder:text-navy-600/70";
 
   return (

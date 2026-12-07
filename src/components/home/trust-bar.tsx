@@ -12,7 +12,7 @@ export function TrustBar({ rating, count }: { rating: number; count: number }) {
   ];
   return (
     <div className="bg-navy-950 text-white">
-      <ul className="container-page grid grid-cols-2 gap-x-4 gap-y-1.5 py-3 font-mono text-xs tracking-wide uppercase sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:text-[0.8rem]">
+      <ul className="container-page grid grid-cols-2 gap-x-4 gap-y-1.5 py-3 text-xs tracking-wide uppercase sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:text-[0.8rem]">
         {items.map((label) => (
           <li key={label} className="flex items-center gap-6 sm:[&:not(:first-child)]:before:text-white/40 sm:[&:not(:first-child)]:before:content-['/']">
             {label}

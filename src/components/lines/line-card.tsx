@@ -53,7 +53,7 @@ export function LineCard({ line, match, date, returnDate, passengers, compact = 
               <Flag key={c} country={c} />
             ))}
           </p>
-          <span className="font-mono text-[0.7rem] font-medium tracking-wide text-muted-foreground uppercase">
+          <span className="text-[0.7rem] font-medium tracking-wide text-muted-foreground uppercase">
             {line.type === "international" ? t("international") : t("domestic")}
           </span>
         </div>
@@ -74,8 +74,8 @@ export function LineCard({ line, match, date, returnDate, passengers, compact = 
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <Clock className="size-4" aria-hidden="true" />
-            <span className="font-mono font-semibold tabular text-navy-900">{match?.departureTime ?? dir.departureTime}</span>
-            {match?.arrivalTime && <span className="font-mono tabular">→ {match.arrivalTime}</span>}
+            <span className="font-semibold tabular text-navy-900">{match?.departureTime ?? dir.departureTime}</span>
+            {match?.arrivalTime && <span className="tabular">→ {match.arrivalTime}</span>}
             {!match && <span>· {tl("durationApprox", { hours: line.durationHours })}</span>}
           </span>
           {!compact && <WeekdayDots days={dir.days} />}
@@ -95,7 +95,7 @@ export function LineCard({ line, match, date, returnDate, passengers, compact = 
         <span className="text-xs text-muted-foreground">{tc("oneWay")}</span>
         <span>
           <span className="block text-xs text-muted-foreground">{tc("from")}</span>
-          <Price km={line.prices.oneWay} className="font-mono text-xl font-semibold tabular text-navy-900" />
+          <Price km={line.prices.oneWay} className="text-xl font-semibold tabular text-navy-900" />
         </span>
       </div>
     </article>

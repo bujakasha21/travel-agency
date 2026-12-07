@@ -7,8 +7,8 @@ import { locales, type Locale } from "@/i18n/routing";
 import { useCurrency } from "@/components/providers/currency-provider";
 import { cn } from "@/lib/utils";
 
-const LABELS: Record<Locale, string> = { bs: "BS", en: "EN", de: "DE" };
-const NAMES: Record<Locale, string> = { bs: "Bosanski", en: "English", de: "Deutsch" };
+const LABELS: Record<Locale, string> = { bs: "BS", en: "EN" };
+const NAMES: Record<Locale, string> = { bs: "Bosanski", en: "English" };
 
 function Segmented<T extends string>({
   label,

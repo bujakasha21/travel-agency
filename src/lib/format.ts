@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/routing";
 
 export type Currency = "KM" | "EUR";
 
-const numberLocale: Record<Locale, string> = { bs: "bs-BA", en: "en-GB", de: "de-DE" };
+const numberLocale: Record<Locale, string> = { bs: "bs-BA", en: "en-GB" };
 export const dateLocales = { bs: bsLocale, en: enGB, de: deLocale } as const;
 
 export function toCurrency(amountKM: number, currency: Currency) {

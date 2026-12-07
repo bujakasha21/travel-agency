@@ -4,7 +4,6 @@ import { site } from "@/lib/site";
 const LANG: Record<Locale, string> = {
   bs: "bosanskom jeziku (ijekavica, bez srpskih i hrvatskih oblika)",
   en: "English",
-  de: "Deutsch",
 };
 
 /**

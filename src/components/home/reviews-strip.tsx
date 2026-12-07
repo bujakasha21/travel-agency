@@ -25,7 +25,7 @@ export function ReviewsStrip({ reviews }: { reviews: Review[] }) {
             <blockquote className="mt-3 flex-1 text-lg leading-snug text-navy-900">„{r.text}“</blockquote>
             <figcaption className="mt-4 flex items-center justify-between text-sm">
               <span className="font-semibold text-navy-900">{r.name}</span>
-              <span className="font-mono text-xs text-muted-foreground">Google · {formatDate(r.date, locale, "short")}</span>
+              <span className="text-xs text-muted-foreground">Google · {formatDate(r.date, locale, "short")}</span>
             </figcaption>
           </figure>
         </li>

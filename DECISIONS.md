@@ -77,3 +77,15 @@ Svaka odluka koju sam donio bez pitanja, s razlogom. Kad se nešto potvrdi s Bis
 56. **Tamnoplava traka s činjenicama** (od 1991., 40 autobusa, ISO, UTA, Google ocjena) odmah ispod crvene — kao pruge na autobusu — umjesto pločica s ikonicama.
 57. **"Peronska tabla" Redovni polasci** (tamna, jantarna vremena, dani u sedmici, cijena od) zamjenjuje mrežu kartica popularnih linija na početnoj. Prikazuje sedmični red vožnje, ne "danas", da statična stranica ne zastari.
 58. **Kartica linije = karta s kuponom**: cijena desno, odvojena isprekidanom perforacijom; kartica putovanja ima isprekidanu liniju iznad cijene. Naslovi sekcija imaju debelu liniju iznad (signalizacija), zaglavlja podstranica crvenu liniju ispod, footer crvenu liniju iznad.
+
+## Redizajn 2 (povratna informacija: slika kao pozadina, bs+en, stari logo, moderniji izgled)
+
+59. **Samo bs i en.** Njemački je izbačen iz routinga i poruka (`messages/de.json` obrisan); `/de` i `/de/*` vode 301 na engleske adrese. `de` polja u sadržaju ostaju (ne smetaju, a lako se vrati).
+60. **Originalni logo** (PNG sa starog sajta, `public/images/biss/logo.png`) u headeru, meniju i footeru (u footeru na bijeloj pločici); favicon je njihov stari (`src/app/icon.png`). TODO: tražiti logo u SVG-u.
+61. **Hero = fotografija Biss autobusa kao pozadina** (`public/images/biss/bus-more.jpg`, sa starog sajta) s tamnim overlayom gore (tekst) i dole (pretraga), sredina čista da se vidi autobus. Na telefonu je slika gornja traka, pa autobus ostaje vidljiv iznad pretrage. Pretraga Odakle/Dokle/Polazak/Povratak/Putnici je ostala ista.
+62. **Slogan „Putovanja koja se pamte”** (njihov, sa starih plakata) u script fontu Kaushan Script; en: „Journeys to remember”. SEO naslov stranice ostaje opisni.
+63. **Fontovi**: Montserrat za naslove, Work Sans za tekst (umjesto Archivo + IBM Plex Mono). Radius 10px, kartice zaobljenije, mekši hover.
+64. **Redovni polasci**: umjesto tamne "peronske table" — kartice po liniji (vrijeme u crvenom bloku, trasa polazište ●···trajanje···● odredište, dani kao kružići, cijena + strelica), dvije kolone na desktopu.
+65. **Kalendar putovanja po mjesecima**: foto-kartice od tekućeg mjeseca naprijed (najbliži mjesec velik), broj putovanja, destinacije i cijena od; naslovne slike se ne ponavljaju; ostali mjeseci kao linkovi ispod.
+66. **AI asistent**: alat `searchTrips` dobio `category` (advent, nova-godina, shopping, vikend, visednevno, ljeto). Demo režim prvo prepoznaje vrstu putovanja, mjesec (bs padeži) i destinaciju, a tek onda opštu riječ "putovanja" — ranije je „koja putovanja imate za novu godinu” vraćalo advent. Kad nema rezultata, kaže to i nudi Viber.
+67. **Plakati linija sa starog sajta** (Frankfurt, Beč, Linz, Pula) nisu fotografije pa nisu korišteni, ali imaju stvarni red vožnje: Frankfurt se poklapa s demo podacima; **Beč** (radnim danima 06:00 + subota 18:30), **Linz** (nedjeljom 06:00, povratak četvrtkom 16:45) i **Pula** (sri/čet/ned 16:00, povratak pon/sri/pet 14:30) se NE poklapaju — demo podaci ostavljeni, za potvrdu s Biss.

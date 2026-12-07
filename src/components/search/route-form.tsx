@@ -22,7 +22,7 @@ export function routeQueryToParams(v: RouteQuery) {
 function Cell({ label, htmlFor, hint, className, children }: { label: string; htmlFor: string; hint?: string; className?: string; children: React.ReactNode }) {
   return (
     <div className={cn("relative flex min-w-0 flex-col justify-center px-4 py-2.5 focus-within:bg-sand-50", className)}>
-      <label htmlFor={htmlFor} className="font-mono text-[0.7rem] font-medium tracking-wide text-muted-foreground uppercase">
+      <label htmlFor={htmlFor} className="text-[0.7rem] font-medium tracking-wide text-muted-foreground uppercase">
         {label}
         {hint && <span className="ml-1 normal-case tracking-normal">· {hint}</span>}
       </label>

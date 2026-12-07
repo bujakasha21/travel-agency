@@ -19,7 +19,7 @@ export async function TravelAgencyLd({ locale }: { locale: Locale }) {
         name: site.name,
         legalName: site.legalName,
         url: localizedUrl(locale, "/"),
-        logo: `${site.url}/icon.svg`,
+        logo: `${site.url}/images/biss/logo.png`,
         foundingDate: String(site.founded),
         sameAs: Object.values(site.social),
         // TODO: potvrditi s Biss — ocjena je demo (vidi DECISIONS.md); ukloniti ili povezati s Google API-jem prije objave

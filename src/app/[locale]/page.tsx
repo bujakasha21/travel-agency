@@ -13,6 +13,7 @@ import { TrustBar } from "@/components/home/trust-bar";
 import { ReviewsStrip, Stars } from "@/components/home/reviews-strip";
 import { TripCard } from "@/components/trips/trip-card";
 import { DepartureBoard } from "@/components/home/departure-board";
+import { MonthCards } from "@/components/home/month-cards";
 import { NewsCard } from "@/components/shared/news-card";
 import { SectionHeading } from "@/components/shared/page-header";
 import { alternates } from "@/lib/seo";
@@ -32,7 +33,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = l as Locale;
   setRequestLocale(locale);
   const t = await getTranslations("home");
-  const tm = await getTranslations("months");
   const tc = await getTranslations("common");
 
   const [trips, lines, places, facets, { reviews, rating, count }, news] = await Promise.all([
@@ -48,40 +48,47 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const boardLines = [...lines].sort((a, b) => Number(b.popular) - Number(a.popular)).slice(0, 8);
   // Brzi linkovi ispod pretrage: najtraženije relacije (polazište → krajnja stanica)
   const quickRoutes = lines.filter((x) => x.popular).slice(0, 4).map((x) => [x.from, x.to] as const);
-  const tripCountByMonth = (m: number) => trips.filter((x) => x.months.includes(m) && x.departures.length).length;
 
   return (
     <>
       <TravelAgencyLd locale={locale} />
-      {/* Pretraga odmah ispod headera: crvena traka kao na Biss autobusima */}
-      <section aria-labelledby="hero-title" className="bg-biss-600 text-white">
-        <div className="container-page grid pt-6 pb-8 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-x-10 lg:pt-10 lg:pb-10">
-          <div className="mb-4 flex flex-col justify-end gap-1.5 sm:mb-5">
-            <h1 id="hero-title" className="max-w-3xl text-[1.75rem] leading-[1.02] text-white sm:text-4xl lg:text-5xl">
-              {t("heroTitle")}
-            </h1>
-            <p className="font-mono text-xs tracking-wide text-white uppercase">{t("heroEyebrow")}</p>
-          </div>
-          {/* Fotografija autobusa: na desktopu desno od naslova, donjom ivicom naslonjena na pretragu; na telefonu ispod pretrage.
-              TODO: potvrditi s Biss — zamijeniti fotografijom njihovog autobusa (s logom) */}
-          <figure className="relative order-last mt-6 aspect-[16/9] overflow-hidden rounded-md bg-biss-700 lg:order-none lg:-mb-11 lg:mt-0 lg:aspect-[16/8] lg:self-end lg:rounded-b-none">
-            <Image
-              src={img.busDusk.src}
-              alt={img.busDusk.alt[locale] ?? img.busDusk.alt.bs}
-              fill
-              priority
-              sizes="(min-width: 1024px) 32rem, 100vw"
-              className="object-cover object-[55%_60%]"
-            />
-          </figure>
-          <SearchTabs places={places} months={facets.months} className="lg:col-span-2" />
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-0 text-sm lg:col-span-2">
-            <span className="w-full font-mono text-xs tracking-wide uppercase sm:w-auto">{t("quickRoutes")}</span>
+      {/* Hero: Biss autobus kao pozadina, slogan, pretraga preko slike */}
+      <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-navy-950 text-white">
+        {/* Telefon: slika je gornja traka (autobus ostaje vidljiv iznad pretrage); desktop: cijela pozadina */}
+        <div className="absolute inset-x-0 top-0 -z-10 h-[27rem] lg:inset-0 lg:h-auto">
+          <Image
+            src="/images/biss/bus-more.jpg"
+            alt={t("heroImageAlt")}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[8%_50%] lg:object-[center_92%]"
+          />
+          {/* Overlay: tamnije gore (tekst preko neba) i dole (pretraga), sredina čista da se vidi autobus */}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_21_48/0.72)_0%,rgb(10_21_48/0.35)_38%,rgb(10_21_48/0.05)_58%,rgb(10_21_48/0.9)_96%)] lg:bg-[linear-gradient(180deg,rgb(10_21_48/0.7)_0%,rgb(10_21_48/0.3)_34%,rgb(10_21_48/0)_55%,rgb(10_21_48/0.55)_100%)]" />
+          <div className="absolute inset-0 hidden bg-gradient-to-r from-navy-950/55 via-transparent to-transparent lg:block" />
+        </div>
+
+        <div className="container-page flex flex-col pt-8 pb-8 sm:pt-12 lg:min-h-[min(44rem,calc(100dvh-7rem))] lg:pt-16 lg:pb-12">
+          <p className="font-script text-[2.6rem] leading-none text-white drop-shadow-[0_2px_12px_rgb(0_0_0/0.45)] sm:text-6xl lg:text-7xl">
+            {t("slogan")}
+          </p>
+          <h1 id="hero-title" className="mt-3 max-w-2xl text-lg leading-snug font-bold text-white drop-shadow-[0_1px_8px_rgb(0_0_0/0.5)] sm:text-2xl lg:text-[1.75rem]">
+            {t("heroTitle")}
+          </h1>
+          <p className="mt-2 text-xs font-semibold tracking-[0.14em] text-white/90 uppercase">{t("heroEyebrow")}</p>
+
+          {/* Razmak kroz koji se vidi autobus */}
+          <div className="h-28 shrink-0 sm:h-40 lg:h-auto lg:min-h-24 lg:flex-1" aria-hidden="true" />
+
+          <SearchTabs places={places} months={facets.months} />
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-0 text-sm">
+            <span className="w-full text-xs font-semibold tracking-wide text-white/90 uppercase sm:w-auto">{t("quickRoutes")}</span>
             {quickRoutes.map(([from, to]) => (
               <Link
                 key={`${from}-${to}`}
                 href={`/linije?od=${encodeURIComponent(from)}&do=${encodeURIComponent(to)}#rezultati`}
-                className="inline-flex min-h-10 items-center font-semibold underline decoration-white/50 underline-offset-4 hover:decoration-white"
+                className="inline-flex min-h-10 items-center font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white"
               >
                 {from} → {to}
               </Link>
@@ -93,10 +100,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Tamnoplava "livrejska" traka s činjenicama */}
       <TrustBar rating={rating} count={count} />
 
-      {/* Peronska tabla */}
-      <section aria-labelledby="board" className="container-page pt-10 sm:pt-14">
-        <DepartureBoard id="board" title={t("popularLinesTitle")} lines={boardLines} />
-        <p className="mt-2 text-sm text-muted-foreground">{t("popularLinesText")}</p>
+      {/* Redovni polasci */}
+      <section aria-labelledby="board" className="container-page pt-12 sm:pt-16">
+        <DepartureBoard id="board" title={t("popularLinesTitle")} text={t("popularLinesText")} lines={boardLines} />
       </section>
 
       {/* Izdvojena putovanja */}
@@ -120,27 +126,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* Po mjesecima */}
-      <section aria-labelledby="by-month" className="container-page pb-10 sm:pb-14">
-        <h2 id="by-month" className="mb-4 text-2xl">
-          {t("byMonthTitle")}
-        </h2>
-        <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
-          {facets.months.map((m) => {
-            const n = tripCountByMonth(m);
-            return (
-              <li key={m} className="shrink-0">
-                <Link
-                  href={`/putovanja?mjesec=${m}`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-md bg-white px-4 font-semibold text-navy-900 ring-1 ring-border hover:ring-navy-900"
-                >
-                  {tm(String(m))}
-                  <span className="font-mono text-xs text-muted-foreground tabular">{n}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+      {/* Kalendar putovanja po mjesecima */}
+      <section aria-labelledby="by-month" className="container-page pb-12 sm:pb-16">
+        <SectionHeading id="by-month" eyebrow={t("byMonthEyebrow")} title={t("byMonthTitle")} text={t("byMonthText")} />
+        <MonthCards months={facets.months} trips={trips} />
       </section>
 
       {/* Škole */}

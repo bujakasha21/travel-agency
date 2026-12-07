@@ -36,7 +36,7 @@ export function TripCard({ trip, priority = false, className }: { trip: TripDTO;
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           {trip.category && (
-            <span className="rounded-sm bg-navy-950 px-2 py-1 font-mono text-[0.7rem] font-medium tracking-wide text-white uppercase">
+            <span className="rounded-sm bg-navy-950 px-2 py-1 text-[0.7rem] font-medium tracking-wide text-white uppercase">
               {tcat(trip.category)}
             </span>
           )}
@@ -78,7 +78,7 @@ export function TripCard({ trip, priority = false, className }: { trip: TripDTO;
             ) : (
               <>
                 <span className="block text-xs text-muted-foreground">{t("from")}</span>
-                <Price km={trip.priceFrom} className="font-mono text-xl font-semibold tabular text-navy-900" />
+                <Price km={trip.priceFrom} className="text-xl font-semibold tabular text-navy-900" />
               </>
             )}
           </p>

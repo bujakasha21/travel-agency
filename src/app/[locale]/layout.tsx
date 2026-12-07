@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import { Kaushan_Script, Montserrat, Work_Sans } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -14,10 +14,10 @@ import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { CurrencyProvider } from "@/components/providers/currency-provider";
 import { Toaster } from "@/components/ui/sonner";
 
-// Archivo (varijabilna širina): tijelo normalno, naslovi suženi kao natpisi na stanicama.
-const archivo = Archivo({ subsets: ["latin", "latin-ext"], variable: "--font-archivo", axes: ["wdth"], display: "swap" });
-// Vremena polazaka i cijene: monospace, kao na karti i peronskoj tabli.
-const plexMono = IBM_Plex_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-plex-mono", weight: ["400", "500", "600"], display: "swap" });
+// Work Sans za tekst, Montserrat za naslove, Kaushan Script samo za slogan "Putovanja koja se pamte"
+const workSans = Work_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-work", display: "swap" });
+const montserrat = Montserrat({ subsets: ["latin", "latin-ext"], variable: "--font-montserrat", weight: ["600", "700", "800"], display: "swap" });
+const script = Kaushan_Script({ subsets: ["latin", "latin-ext"], variable: "--font-kaushan", weight: "400", display: "swap" });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -46,7 +46,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations({ locale, namespace: "common" });
 
   return (
-    <html lang={locale} className={`${archivo.variable} ${plexMono.variable}`}>
+    <html lang={locale} className={`${workSans.variable} ${montserrat.variable} ${script.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <CurrencyProvider>

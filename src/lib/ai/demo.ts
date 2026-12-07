@@ -16,6 +16,10 @@ const TXT = {
     lines: (to: string) => `Evo polazaka iz voznog reda${to ? ` (${to})` : ""}. Otvorite liniju za sve stanice i rezervaciju karte.`,
     advent: "Ovo su adventska putovanja s najbližim terminima. Kliknite na putovanje za program i slobodna mjesta.",
     trips: "Evo nekoliko putovanja iz naše ponude.",
+    newYear: "Ovo su putovanja za doček Nove godine. Otvorite putovanje za program, cijenu i slobodna mjesta.",
+    category: (c: string) => `Evo putovanja iz kategorije „${c}”.`,
+    month: (m: string) => `Ovo su putovanja s polaskom u mjesecu: ${m}.`,
+    none: "Trenutno nemamo takvo putovanje u ponudi. Pogledajte cijelu ponudu ili nam pišite na Viber 061 053 132 — često organizujemo i putovanja na upit.",
     school: "Ovo su naši programi ekskurzija. Cijenu šaljemo na upit, prilagođenu broju učenika i terminu.",
     offices: "Naše poslovnice, radno vrijeme i brojevi. Najbrže nas dobijete na Viber.",
     policy: "Opšti uslovi plaćanja i otkaza. Tačni uslovi za svako putovanje su na njegovoj stranici.",
@@ -29,6 +33,10 @@ const TXT = {
     lines: (to: string) => `Here are the lines${to ? ` to ${to}` : ""} from our timetable. Open a line for all stops and to book a ticket.`,
     advent: "These are our Advent trips with the nearest dates. Open a trip for the itinerary and free seats.",
     trips: "Here are a few trips from our offer.",
+    newYear: "These are our New Year's Eve trips. Open a trip for the itinerary, price and free seats.",
+    category: (c: string) => `Here are our “${c}” trips.`,
+    month: (m: string) => `These trips depart in ${m}.`,
+    none: "We don't have such a trip on offer right now. See the full offer or message us on Viber 061 053 132 — we often organise trips on request.",
     school: "These are our school trip programmes. The price is on request, tailored to group size and date.",
     offices: "Our offices, opening hours and numbers. Viber is the fastest way to reach us.",
     policy: "General payment and cancellation terms. Exact terms for each trip are on its page.",
@@ -38,22 +46,31 @@ const TXT = {
       "This is the assistant's demo mode (no AI key) — it understands only simple questions about lines, trips, school trips, offices and terms. Try “When is the bus to Frankfurt?” or message us on Viber 061 053 132.",
     demo: "\n\n_Demo mode: this answer was put together from keywords, without an AI model._",
   },
-  de: {
-    lines: (to: string) => `Hier sind die Linien${to ? ` nach ${to}` : ""} aus unserem Fahrplan. Öffnen Sie eine Linie für alle Haltestellen und die Buchung.`,
-    advent: "Das sind unsere Adventsreisen mit den nächsten Terminen. Öffnen Sie eine Reise für Programm und freie Plätze.",
-    trips: "Hier einige Reisen aus unserem Angebot.",
-    school: "Das sind unsere Klassenfahrt-Programme. Den Preis senden wir auf Anfrage, passend zu Gruppe und Termin.",
-    offices: "Unsere Büros, Öffnungszeiten und Nummern. Am schnellsten erreichen Sie uns über Viber.",
-    policy: "Allgemeine Zahlungs- und Stornobedingungen. Die genauen Bedingungen stehen auf der Seite jeder Reise.",
-    faq: "Häufige Fragen — wenn Ihre Antwort fehlt, schreiben Sie uns auf Viber.",
-    rental: "Für eine Busmiete senden Sie eine Anfrage auf der Seite [Busmiete](/de/najam-autobusa#upit) oder schreiben Sie Zenica auf Viber 061 892 834.",
-    fallback:
-      "Das ist der Demo-Modus des Assistenten (ohne KI-Schlüssel) — er versteht nur einfache Fragen zu Linien, Reisen, Klassenfahrten, Büros und Bedingungen. Probieren Sie „Wann fährt der Bus nach Frankfurt?” oder schreiben Sie auf Viber 061 053 132.",
-    demo: "\n\n_Demo-Modus: Die Antwort wurde anhand von Stichwörtern erstellt, ohne KI-Modell._",
-  },
 } as const;
 
 const CITIES = ["frankfurt", "munchen", "beč", "bec", "wien", "vienna", "linz", "stokholm", "stockholm", "goteborg", "malmo", "ljubljana", "pula", "rijeka", "sarajevo", "zenica", "dortmund", "stuttgart", "berlin"];
+
+const DESTINATIONS = ["budimpest", "budapest", "prag", "prague", "bec", "vienna", "graz", "ljubljan", "zagreb", "villach", "trst", "trieste", "istanbul", "grck", "greece", "bled", "venecij", "venice"];
+
+// Korijeni mjeseci (bs padeži: decembar/decembru, januar/januaru…) i engleski nazivi
+const MONTH_ROOTS: [number, string[], string, string][] = [
+  [1, ["januar", "january"], "januar", "January"],
+  [2, ["februar", "february"], "februar", "February"],
+  [3, ["mart", "march"], "mart", "March"],
+  [4, ["april"], "april", "April"],
+  [5, ["maj", "may "], "maj", "May"],
+  [6, ["juni", "june"], "juni", "June"],
+  [7, ["juli", "july"], "juli", "July"],
+  [8, ["august"], "august", "August"],
+  [9, ["septemb"], "septembar", "September"],
+  [10, ["oktob", "october"], "oktobar", "October"],
+  [11, ["novemb"], "novembar", "November"],
+  [12, ["decemb"], "decembar", "December"],
+];
+function monthIn(q: string, locale: Locale) {
+  const m = MONTH_ROOTS.find(([, roots]) => roots.some((r) => q.includes(r)));
+  return m ? { n: m[0], name: locale === "bs" ? m[2] : m[3] } : null;
+}
 
 function plan(text: string, locale: Locale): Step | { text: string } {
   const t = TXT[locale];
@@ -63,7 +80,19 @@ function plan(text: string, locale: Locale): Step | { text: string } {
   if (has("najam", "iznajm", "hire", "rent", "miete", "mieten")) return { text: t.rental };
   if (has("ekskurz", "skol", "school", "klassen", "schule"))
     return { tool: "getSchoolTrips", input: has("sredn", "secondary", "gymnas") ? { level: "srednja" } : {}, text: t.school };
-  if (has("advent", "bozic", "christmas", "weihnacht")) return { tool: "searchTrips", input: { query: "advent" }, text: t.advent };
+  // Vrsta putovanja ima prednost nad opštom riječju "putovanja" (npr. "koja putovanja imate za Novu godinu")
+  if (has("nova godin", "novu godin", "novoj godin", "docek", "silvest", "new year", "nye"))
+    return { tool: "searchTrips", input: { category: "nova-godina" }, text: t.newYear };
+  if (has("advent", "bozic", "christmas")) return { tool: "searchTrips", input: { category: "advent" }, text: t.advent };
+  const cat = (
+    [
+      ["shopping", ["shopping", "soping", "kupovin"]],
+      ["vikend", ["vikend", "weekend"]],
+      ["ljeto", ["ljeto", "ljetovanj", "more", "summer", "beach"]],
+      ["visednevno", ["visednevn", "kruzn", "multi-day", "tour of"]],
+    ] as const
+  ).find(([, words]) => has(...words));
+  if (cat) return { tool: "searchTrips", input: { category: cat[0] }, text: t.category(cat[0] === "visednevno" ? (locale === "bs" ? "višednevna" : "multi-day") : cat[0]) };
   if (has("otkaz", "avans", "uplat", "plac", "cancel", "deposit", "storno", "zahlung")) return { tool: "getPolicy", input: {}, text: t.policy };
   if (has("poslovnic", "radno vrijeme", "adres", "kontakt", "telefon", "viber", "office", "opening", "buro", "offnungs"))
     return { tool: "getOffices", input: {}, text: t.offices };
@@ -71,8 +100,11 @@ function plan(text: string, locale: Locale): Step | { text: string } {
   const city = CITIES.find((c) => q.includes(normalize(c)) && !["sarajevo", "zenica"].includes(c));
   if (city || has("linij", "autobus za", "karta", "kart", "bus to", "ticket", "fahrkarte", "bus nach"))
     return { tool: "searchLines", input: city ? { to: city } : {}, text: t.lines(city ? city[0].toUpperCase() + city.slice(1) : "") };
-  if (has("putovanj", "izlet", "vikend", "shopping", "nova godina", "trip", "reise", "budimpest", "prag", "grcka"))
-    return { tool: "searchTrips", input: { query: has("putovanj", "trip", "reise", "izlet") ? undefined : text.slice(0, 40) }, text: t.trips };
+  const month = monthIn(q, locale);
+  if (month) return { tool: "searchTrips", input: { month: month.n }, text: t.month(month.name) };
+  const dest = DESTINATIONS.find((d) => q.includes(d));
+  if (dest) return { tool: "searchTrips", input: { query: dest }, text: t.trips };
+  if (has("putovanj", "izlet", "trip", "travel", "tour")) return { tool: "searchTrips", input: {}, text: t.trips };
   return { text: t.fallback };
 }
 
@@ -80,6 +112,7 @@ export function demoResponse(messages: UIMessage[], locale: Locale) {
   const last = [...messages].reverse().find((m) => m.role === "user");
   const text = last?.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ") ?? "";
   const step = plan(text, locale);
+  let answer = step.text;
   const tools = buildTools(locale);
 
   const stream = createUIMessageStream({
@@ -92,11 +125,12 @@ export function demoResponse(messages: UIMessage[], locale: Locale) {
         const def = tools[step.tool] as unknown as { execute: (input: unknown, opts: unknown) => PromiseLike<unknown> };
         const output = await def.execute(step.input, { toolCallId, messages: [] });
         writer.write({ type: "tool-output-available", toolCallId, output });
+        if ((output as { total?: number }).total === 0) answer = TXT[locale].none;
       }
       const id = "demo-text";
       writer.write({ type: "text-start", id });
       // malo "kucanja" da izgleda kao stream
-      const full = step.text + TXT[locale].demo;
+      const full = answer + TXT[locale].demo;
       for (const chunk of full.match(/[\s\S]{1,24}(\s|$)/g) ?? [full]) {
         writer.write({ type: "text-delta", id, delta: chunk });
         await new Promise((r) => setTimeout(r, 15));

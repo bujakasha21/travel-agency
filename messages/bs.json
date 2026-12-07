@@ -191,10 +191,10 @@
     "heroEyebrow": "Od 1991. na putu s vama",
     "heroTitle": "Autobuske karte i putovanja iz Bosne i Hercegovine",
     "heroText": "Redovne linije do Njemačke, Austrije, Švedske i Hrvatske, advent i shopping putovanja, ekskurzije za škole.",
-    "heroImageAlt": "Turistički autobus na planinskom putu u zoru",
+    "heroImageAlt": "Biss-Tours autobus parkiran uz obalu jezera, jesenje drveće i plavo nebo",
     "featuredTitle": "Izdvojena putovanja",
     "featuredText": "Termini s potvrđenim polaskom i posljednjim slobodnim mjestima.",
-    "byMonthTitle": "Putovanja po mjesecima",
+    "byMonthTitle": "Kuda u kojem mjesecu?",
     "popularLinesTitle": "Redovni polasci",
     "popularLinesText": "Sedmični red vožnje iz Sarajeva i Zenice. Vremena su polasci s prve stanice.",
     "schoolTitle": "Ekskurzije za škole",
@@ -216,12 +216,18 @@
     },
     "quickRoutes": "Često traženo:",
     "board": {
-      "time": "Polazak",
+      "time": "polazak",
       "route": "Relacija",
       "days": "Dani",
       "price": "Cijena",
-      "allLines": "Sve linije"
-    }
+      "allLines": "Sve linije",
+      "eyebrow": "Red vožnje"
+    },
+    "slogan": "Putovanja koja se pamte",
+    "byMonthEyebrow": "Kalendar putovanja",
+    "byMonthText": "Izaberite mjesec i pogledajte sve polaske — od adventskih sajmova do ljetnih izleta.",
+    "byMonthCount": "{count, plural, one {# putovanje} few {# putovanja} other {# putovanja}}",
+    "byMonthMore": "Još mjeseci:"
   },
   "newsletter": {
     "title": "Prve informacije o novim putovanjima",

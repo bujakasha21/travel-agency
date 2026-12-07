@@ -100,12 +100,16 @@ export function buildTools(locale: Locale) {
       description:
         "Pretraga turističkih putovanja (advent, nova godina, shopping, vikend, višednevna, ljeto). Koristi za pitanja o putovanjima, cijenama i terminima putovanja.",
       inputSchema: z.object({
-        query: z.string().max(60).optional().describe("Destinacija ili ključna riječ, npr. 'Beč', 'advent'"),
+        query: z.string().max(60).optional().describe("Destinacija, npr. 'Beč', 'Budimpešta'. Za vrstu putovanja koristi category, ne query."),
+        category: z
+          .enum(["advent", "nova-godina", "shopping", "vikend", "visednevno", "ljeto"])
+          .optional()
+          .describe("Vrsta putovanja: advent, nova-godina (doček Nove godine), shopping, vikend, visednevno, ljeto"),
         month: z.number().int().min(1).max(12).optional().describe("Mjesec polaska 1–12"),
         maxPriceKM: z.number().positive().optional(),
       }),
-      execute: async ({ query, month, maxPriceKM }) => {
-        const trips = await searchTrips({ q: query, month, maxPrice: maxPriceKM, sort: "date" }, locale);
+      execute: async ({ query, category, month, maxPriceKM }) => {
+        const trips = await searchTrips({ q: query, category: category ? [category] : undefined, month, maxPrice: maxPriceKM, sort: "date" }, locale);
         return { trips: trips.slice(0, 4).map((t) => tripCard(t, locale)), total: trips.length, catalogUrl: pathFor(locale, "/putovanja") };
       },
     }),

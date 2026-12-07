@@ -7,71 +7,102 @@ import { Price } from "@/components/providers/currency-provider";
 import { cn } from "@/lib/utils";
 
 /**
- * "Peronska tabla" redovnih polazaka: vrijeme, relacija, dani, cijena.
- * Sedmični red vožnje (ne "danas"), pa statična stranica nikad ne zastari.
+ * Redovni polasci: svaka linija kao red s vremenom, "trasom" (polazište ●——trajanje——● odredište),
+ * danima u sedmici i cijenom. Sedmični red vožnje (ne "danas"), pa statična stranica ne zastari.
  */
-export function DepartureBoard({ lines, title, id }: { lines: LineDTO[]; title: string; id: string }) {
+export function DepartureBoard({ lines, title, text, id }: { lines: LineDTO[]; title: string; text: string; id: string }) {
   const t = useTranslations("home.board");
   const tw = useTranslations("weekdays");
+  const tl = useTranslations("line");
   const tc = useTranslations("common");
-  const rows = lines
-    .map((l) => ({ line: l, time: l.outbound.departureTime, days: l.outbound.days }))
-    .sort((a, b) => a.time.localeCompare(b.time));
+  const rows = [...lines].sort((a, b) => a.outbound.departureTime.localeCompare(b.outbound.departureTime));
 
   return (
-    <div className="overflow-hidden rounded-lg bg-board-900 text-white ring-1 ring-board-950">
-      <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-6">
-        <h2 id={id} className="text-2xl text-white uppercase sm:text-3xl">
-          {title}
-        </h2>
-        <Link href="/linije" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-amber-400 underline-offset-4 hover:underline">
+    <div>
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="eyebrow mb-2">{t("eyebrow")}</p>
+          <h2 id={id} className="text-3xl sm:text-4xl">
+            {title}
+          </h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">{text}</p>
+        </div>
+        <Link
+          href="/linije"
+          className="inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-navy-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-800 sm:self-auto"
+        >
           {t("allLines")} <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
 
-      <table className="w-full border-collapse text-left">
-        <thead className="font-mono text-[0.7rem] tracking-wide text-white/60 uppercase">
-          <tr>
-            <th scope="col" className="py-2 pl-4 font-medium sm:pl-6">{t("time")}</th>
-            <th scope="col" className="px-3 py-2 font-medium">{t("route")}</th>
-            <th scope="col" className="hidden px-3 py-2 font-medium md:table-cell">{t("days")}</th>
-            <th scope="col" className="py-2 pr-4 text-right font-medium sm:pr-6">{t("price")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(({ line, time, days }) => (
-            <tr key={line.slug} className="group relative border-t border-white/10 hover:bg-white/[0.04]">
-              <td className="py-3 pl-4 align-top font-mono text-xl font-semibold tabular text-amber-400 sm:pl-6 sm:text-2xl">{time}</td>
-              <td className="px-3 py-3 align-top">
-                <Link href={`/linije/${line.slug}`} className="condensed text-base font-bold uppercase after:absolute after:inset-0 focus-visible:outline-none sm:text-xl">
-                  {line.from}
-                  <span className="text-white/50" aria-hidden="true"> → </span>
-                  <span className="sr-only"> – </span>
-                  {line.to}
-                </Link>
-                {/* Na telefonu dani ispod relacije */}
-                <p className="mt-0.5 font-mono text-xs text-white/70 md:hidden">
-                  {days.length === 7 ? tw("daily") : WEEK_ORDER.filter((d) => days.includes(d)).map((d) => tw(d)).join(" · ")}
-                </p>
-              </td>
-              <td className="hidden px-3 py-3 align-top md:table-cell">
-                <span className="sr-only">{days.length === 7 ? tw("daily") : WEEK_ORDER.filter((d) => days.includes(d)).map((d) => tw(`${d}Long`)).join(", ")}</span>
-                <span className="inline-flex gap-1 font-mono text-xs uppercase" aria-hidden="true">
-                  {WEEK_ORDER.map((d) => (
-                    <span key={d} className={cn("w-8 rounded-sm py-1 text-center", days.includes(d) ? "bg-amber-400 font-semibold text-board-950" : "text-white/35")}>
-                      {tw(d)}
-                    </span>
-                  ))}
+      <ul className="grid gap-3 lg:grid-cols-2">
+        {rows.map((line) => {
+          const days = line.outbound.days;
+          const daysLabel = days.length === 7 ? tw("daily") : WEEK_ORDER.filter((d) => days.includes(d)).map((d) => tw(`${d}Long`)).join(", ");
+          return (
+            <li key={line.slug}>
+              <Link
+                href={`/linije/${line.slug}`}
+                className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-3 rounded-2xl bg-white p-4 ring-1 ring-border transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgb(15_30_61/0.45)] hover:ring-navy-900/30 sm:p-5"
+              >
+                {/* Vrijeme polaska */}
+                <span className="row-span-2 flex min-w-[4.75rem] flex-col items-center justify-center rounded-xl bg-biss-50 px-3 py-3 text-biss-700">
+                  <span className="font-heading text-2xl leading-none font-extrabold tabular">{line.outbound.departureTime}</span>
+                  <span className="mt-1 text-[0.68rem] font-semibold tracking-wide uppercase">{t("time")}</span>
                 </span>
-              </td>
-              <td className="py-3 pr-4 text-right align-top whitespace-nowrap sm:pr-6">
-                <span className="mr-1.5 font-mono text-[0.7rem] text-white/60 uppercase">{tc("from")}</span>
-                <Price km={line.prices.oneWay} className="font-mono text-lg font-semibold tabular whitespace-nowrap" />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+
+                {/* Trasa */}
+                <span className="min-w-0">
+                  <span className="flex items-center gap-2 text-base font-bold text-navy-900 sm:text-lg">
+                    <span className="shrink-0">{line.from}</span>
+                    <span className="text-biss-600 sm:hidden" aria-hidden="true">→</span>
+                    <span className="relative mx-1 hidden h-5 min-w-10 flex-1 items-center sm:flex" aria-hidden="true">
+                      <span className="size-2 shrink-0 rounded-full bg-navy-900" />
+                      <span className="flex-1 border-t-2 border-dotted border-navy-600/40" />
+                      <span className="rounded-full bg-sand-100 px-2 py-0.5 text-[0.7rem] font-semibold whitespace-nowrap text-navy-700 max-sm:hidden">
+                        {tl("durationApprox", { hours: line.durationHours })}
+                      </span>
+                      <span className="flex-1 border-t-2 border-dotted border-navy-600/40" />
+                      <span className="size-2 shrink-0 rounded-full bg-biss-600" />
+                    </span>
+                    <span className="sr-only"> – </span>
+                    <span className="truncate">{line.to}</span>
+                  </span>
+                </span>
+
+                {/* Dani + cijena */}
+                <span className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                  <span className="flex items-center gap-2">
+                    <span className="sr-only">{daysLabel}</span>
+                    <span className="flex gap-1" aria-hidden="true">
+                      {WEEK_ORDER.map((d) => (
+                        <span
+                          key={d}
+                          className={cn(
+                            "inline-flex size-6 items-center justify-center rounded-full text-[0.62rem] font-bold uppercase",
+                            days.includes(d) ? "bg-navy-900 text-white" : "bg-sand-100 text-navy-600/50",
+                          )}
+                        >
+                          {tw(d).slice(0, 1)}
+                        </span>
+                      ))}
+                    </span>
+                  </span>
+                  <span className="flex items-center gap-3">
+                    <span className="text-right leading-tight">
+                      <span className="mr-1 text-xs text-muted-foreground">{tc("from")}</span>
+                      <Price km={line.prices.oneWay} className="font-heading text-lg font-extrabold tabular whitespace-nowrap text-navy-900" />
+                    </span>
+                    <span className="inline-flex size-9 items-center justify-center rounded-full bg-biss-600 text-white transition-transform group-hover:translate-x-0.5">
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </span>
+                  </span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

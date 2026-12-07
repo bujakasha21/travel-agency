@@ -49,9 +49,9 @@
   --color-sold-100: #eceef2;
 
   /* Tipografija */
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: var(--font-work), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), var(--font-work), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-kaushan), cursive;
 
   /* Bez mekih "lebdećih" sjena: kartice su odvojene linijom, a podignut je samo panel pretrage. */
   --shadow-card: 0 0 0 0 transparent;
@@ -118,7 +118,7 @@
   --border: #d9d1c2;
   --input: #b9b0a0;
   --ring: #1b2c52;
-  --radius: 0.375rem; /* 6px; xl ≈ 7, 2xl ≈ 10 — oštrije, bez "jastučića" */
+  --radius: 0.625rem; /* 10px */
 }
 
 @layer base {
@@ -138,9 +138,8 @@
   h3,
   h4 {
     @apply font-heading text-navy-900;
-    font-stretch: 78%;
     font-weight: 800;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   p {
@@ -183,17 +182,11 @@
 }
 
 @utility eyebrow {
-  font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-biss-700);
-}
-
-/* Suženi natpis (naslovi, tabla, oznake) */
-@utility condensed {
-  font-stretch: 78%;
 }
 
 /* Brojke iste širine: vremena, cijene, datumi u tabelama */
