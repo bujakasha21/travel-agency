@@ -1,10 +1,51 @@
-# Biss Tours — novi sajt (draft)
+# Travel Agency Website
 
-Draft novog sajta za **Babić-Bisstours d.o.o. Zenica** (Biss Tours): autobuske linije, turistička putovanja, školske ekskurzije, najam autobusa i AI asistent. Next.js 16 (App Router) + TypeScript + Tailwind v4 + shadcn/ui, tri jezika (bs / en / de).
+Website for a bus and travel agency. It covers scheduled international bus lines, organised trips, school excursions, bus rental and contact. An AI assistant helps visitors find trips and departures. The site is bilingual (Bosnian / English) and shows prices in KM or EUR.
 
-> **Demo podaci.** Cijene, termini, slobodna mjesta, recenzije i vozni park služe samo za prikaz. Sve što treba potvrditi s Bissom je u kodu označeno `// TODO: potvrditi s Biss` (`grep -rn "TODO: potvrditi" src`). Odluke koje sam donio sam su u [DECISIONS.md](DECISIONS.md).
+> **Draft with demo data.** Prices, dates, free seats and reviews are placeholders. Everything that still needs confirmation is marked `TODO` in the code (`grep -rn "TODO" src`). Design and content decisions are logged in [DECISIONS.md](DECISIONS.md).
 
-## Pokretanje
+## Features
+
+- **Bus lines**
+  - Search by from / to / date / return date / passengers.
+  - Weekly timetables, with every stop for both directions.
+  - Stops shown on a map (Leaflet) and as a timeline.
+  - FAQ per line and a ticket request form.
+- **Trips**
+  - Catalogue with filters (category, month, budget, destination).
+  - Calendar by month.
+  - Detail page with day-by-day programme, departures and free seats, pickup points, what is and isn't included, documents and cancellation terms.
+  - Multi-step booking request.
+  - Saved trips (favourites).
+- **School excursions:** programmes and an inquiry form for schools.
+- **Bus rental:** request form for charter transport.
+- **AI assistant**
+  - Chat that searches trips and lines through tools (Vercel AI SDK + Claude).
+  - Without an API key it falls back to a keyword-based demo mode that uses the same searches.
+- **Inquiries**
+  - All forms are validated with Zod on the client and the server, with a honeypot and rate limiting.
+  - Sent by email via Resend, or saved locally when no key is set.
+- **SEO**
+  - Canonical and hreflang tags, a sitemap and robots.txt.
+  - JSON-LD and generated Open Graph images.
+  - 301 redirects from the old site's URLs.
+- **i18n and currency**
+  - Bosnian is the default language with no URL prefix (`/linije`); English uses `/en/...`.
+  - Prices are stored in KM and converted to EUR at a fixed rate.
+- **Other pages:** news, about, contact (offices, opening hours), legal pages and a cookie consent banner.
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Server Actions), React, TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com) + [shadcn/ui](https://ui.shadcn.com)
+- [next-intl](https://next-intl.dev) for routing and translations
+- [Zod](https://zod.dev) for content schemas and forms, plus React Hook Form
+- [Vercel AI SDK](https://ai-sdk.dev) with the Anthropic provider
+- [Leaflet](https://leafletjs.com) / React Leaflet for maps
+- [Resend](https://resend.com) for email
+- Fonts: Montserrat (headings), Work Sans (text), Kaushan Script (slogan)
+
+## Getting started
 
 ```bash
 npm install
@@ -12,85 +53,75 @@ cp .env.example .env.local
 npm run dev            # http://localhost:3000
 ```
 
-Ostale komande:
+Other commands:
 
 ```bash
 npm run lint           # ESLint
 npm run typecheck      # tsc --noEmit
-npm run build          # produkcijski build (statičke stranice za sva tri jezika)
-npm run start          # pokreće build
-npm run format         # Prettier (+ sortiranje Tailwind klasa)
+npm run build          # production build (static pages for both languages)
+npm run start          # serve the build
+npm run format         # Prettier (+ Tailwind class sorting)
 ```
 
-### Varijable okruženja (`.env.example`)
+### Environment variables
 
-| Varijabla | Šta radi |
+| Variable | Purpose |
 |---|---|
-| `ANTHROPIC_API_KEY` | Ključ za AI asistenta. **Bez ključa asistent radi u demo režimu** (ključne riječi + iste pretrage). |
-| `ANTHROPIC_MODEL` | Model asistenta, podrazumijevano `claude-sonnet-5-5`. |
-| `RESEND_API_KEY`, `INQUIRY_EMAIL` | Slanje upita iz formi mejlom. Bez njih se upiti upisuju u `data/inquiries.json` (nije u gitu). |
-| `NEXT_PUBLIC_SITE_URL` | Pravi domen — koristi se za canonical, hreflang, sitemap i JSON-LD. |
-| `NEXT_PUBLIC_DEMO_DATA` | `true` = traka "Demo podaci", `noindex` i `robots.txt` zabranjuje indeksiranje. Prije objave staviti `false`. |
+| `ANTHROPIC_API_KEY` | API key for the AI assistant. Without it the assistant runs in demo mode. |
+| `ANTHROPIC_MODEL` | Assistant model (default `claude-sonnet-5-5`). |
+| `RESEND_API_KEY`, `INQUIRY_EMAIL` | Send form inquiries by email. Without them inquiries are written to `data/inquiries.json`, which is git-ignored. |
+| `NEXT_PUBLIC_SITE_URL` | Public domain, used for canonical URLs, hreflang, the sitemap and JSON-LD. |
+| `NEXT_PUBLIC_DEMO_DATA` | `true` shows a "demo data" bar and blocks indexing (`noindex` and robots.txt). Set it to `false` for production. |
 
-## Struktura
+## Project structure
 
 ```
 src/
   app/
-    [locale]/              sve stranice; bs bez prefiksa (/linije), en/de s prefiksom (/en/linije)
-      linije/ putovanja/ ekskurzije/ najam-autobusa/ kontakt/ o-nama/ novosti/
-      sacuvano/ uslovi/ privatnost/ kolacici/ [...rest]/ (404) not-found.tsx
-    api/chat/route.ts      AI asistent (Vercel AI SDK, streamText + alati)
-    api/og/route.tsx       generisane OG slike
-    actions/inquiry.ts     Server Action za sve forme (Zod + honeypot + rate limit)
-    sitemap.ts robots.ts icon.svg
-  content/                 SADRŽAJ: linije, putovanja, ekskurzije, poslovnice, FAQ, novosti, recenzije, pravni tekstovi, slike
+    [locale]/          all pages (lines, trips, excursions, bus rental, contact, about, news, legal, 404)
+    api/chat/          AI assistant endpoint (streamText + tools)
+    api/og/            generated Open Graph images
+    actions/           Server Action for all forms
+    sitemap.ts robots.ts
+  content/             CONTENT: lines, trips, excursions, offices, FAQ, news, reviews, legal texts, images
   lib/
-    schemas.ts             Zod sheme sadržaja (Office, BusLine, Trip, SchoolTrip, FaqItem, NewsPost, Review)
-    data.ts                JEDINI pristup sadržaju (getTrips, searchLines, …) — vraća prevedene DTO-e
-    schedule.ts            čiste funkcije voznog reda (koriste ih i klijentske komponente)
-    inquiry-schemas.ts     Zod sheme formi (iste na klijentu i serveru)
-    inquiries.ts           Resend ili data/inquiries.json
-    ai/                    system prompt, alati, demo režim
-    redirects.ts           301 sa starog WordPress sajta
-    seo.ts format.ts phone.ts site.ts storage.ts rate-limit.ts
-  components/              layout, home, lines, trips, school, contact, forms, chat, shared, ui (shadcn)
-  i18n/                    next-intl routing, navigacija, request config
-  proxy.ts                 next-intl middleware (Next 16 naziv)
-messages/                  UI tekstovi: bs.json (izvor), en.json, de.json
-docs/screenshots/          sve stranice, desktop i mobilni
+    schemas.ts         Zod schemas for all content
+    data.ts            the only access point to content (returns translated DTOs)
+    schedule.ts        pure timetable helpers (shared by server and client)
+    inquiry-schemas.ts form schemas (shared by client and server)
+    inquiries.ts       Resend or local JSON
+    ai/                system prompt, tools, demo mode
+    redirects.ts       301 redirects from old URLs
+  components/          layout, home, lines, trips, school, contact, forms, chat, shared, ui
+  i18n/                next-intl routing and request config
+  proxy.ts             next-intl middleware
+messages/              UI strings: bs.json (source), en.json
+public/images/         photos and logo
 ```
 
-## Gdje se mijenjaju podaci
+## Editing content
 
-Sav sadržaj je u `src/content/*.ts` i validira se Zod shemom pri učitavanju — greška u podacima ruši build, pa se ne može objaviti pokvaren sadržaj. Komponente nikad ne čitaju `content/` direktno, samo preko `src/lib/data.ts`; kad dođe CMS, mijenja se samo `data.ts`.
+All content lives in `src/content/*.ts` and is validated against Zod schemas when it is loaded. Invalid data fails the build, so broken content can't be deployed. Components never read `content/` directly, only through `src/lib/data.ts`, so moving to a CMS later means changing only that file.
 
-Polja s prevodom su `{ bs, en?, de? }` (liste: `{ bs: [...], en?: [...] }`). Ako prevod fali, prikazuje se bosanski. UI tekstovi su u `messages/*.json`; ključ koji fali u en/de pada na bosanski.
+- **Translations**
+  - Translatable fields are `{ bs, en? }`; a missing translation falls back to Bosnian.
+  - UI strings are in `messages/*.json`.
+- **Add a trip**
+  - Copy a similar entry in `src/content/trips.ts` and give it a unique `slug`.
+  - Run `npm run build`: Zod reports any missing or wrong field.
+  - The page `/putovanja/<slug>` is generated automatically. The trip also appears in the catalogue, filters, sitemap and AI assistant.
+- **Add a bus line:** same approach in `src/content/lines.ts`. Stops are listed in order with times for both directions (`null` = no stop). If the line had an old URL, add it to `src/lib/redirects.ts`.
 
-Cijene su uvijek u **KM**; EUR se računa po fiksnom kursu 1 EUR = 1,95583 KM.
+## Out of scope (possible next steps)
 
-### Kako dodati putovanje
+- **Online payment.** Bookings are inquiries; the agency confirms them manually. A payment provider could later handle deposits.
+- **Database and CMS.** Content is in TypeScript files; Payload CMS could replace `data.ts` without touching components.
+- **Seat-level ticket sales.** This needs integration with the carrier's ticketing system.
+- **User accounts.**
 
-1. U `src/content/trips.ts` dodaj objekat u niz `trips` (najlakše kopiraj postojeće putovanje slične vrste).
-2. Obavezno: jedinstven `slug`, `category`, `title`/`summary` (bar `bs`), `months`, `durationDays`/`nights`, `departures` (datum, `status`: `open`/`confirmed`/`soldout`, `seatsLeft`), `pickupPoints`, `prices` (KM), `program` (jedan dan = jedna stavka, broj dana = trajanje), `included`/`excluded`, `documents`, `cancellation`, `images` (Unsplash ili vlastite, s **tačnim** alt tekstom).
-3. `npm run build` — ako nešto fali ili je pogrešnog tipa, Zod javlja tačno koje polje.
-4. Stranica `/putovanja/<slug>` se generiše sama (i `/en/...`, `/de/...`), putovanje se pojavljuje u katalogu, filterima, sitemapu i AI asistentu.
+Before going to production:
 
-Linija se dodaje isto u `src/content/lines.ts` (stanice redom s vremenima za oba smjera, `null` = ne staje), a ako je imala stari URL, dodaj slug u `src/lib/redirects.ts`.
-
-## Šta je demo
-
-- **Svi brojevi u sadržaju**: cijene, termini, slobodna mjesta, vremena međustanica (osim Sarajevo–Frankfurt), popusti, vozni park, Google ocjena i recenzije, broj putnika godišnje.
-- **Brojevi licenci** (`TODO-SA-0000`, `TODO-ZE-0000`), koordinate poslovnica, linkovi društvenih mreža.
-- **Logo** je privremeni SVG; fotografije su s Unsplasha.
-- **Pravni tekstovi** su moj nacrt (označeni na stranici).
-- **Rezervacije** su upiti: ništa se ne plaća i ne rezerviše automatski, poslovnica potvrđuje.
-- **AI asistent** bez ključa radi u demo režimu; s ključem nije testiran (draft nema ključ).
-
-## Sljedeći koraci
-
-1. **Potvrda podataka s Bissom** — red vožnje, cijene, licence, logo, fotografije, pravni tekstovi, lista starih URL-ova za 301 (vidi otvorena pitanja u izvještaju i TODO-ove).
-2. **CMS (Payload)** — Payload 3 radi unutar Next.js aplikacije; kolekcije prate postojeće Zod sheme (`schemas.ts`), a `data.ts` se prebaci s `content/*.ts` na Payload Local API. Komponente se ne mijenjaju. Termini i slobodna mjesta kao zasebna kolekcija koju agencija ažurira svaki dan.
-3. **Plaćanje (Monri ili WSPay)** — avans za putovanja: korak 3 čarobnjaka postaje "Plati avans" → redirect na hosted payment page → callback potvrđuje uplatu i mijenja status upita. Treba baza (Postgres) za rezervacije i idempotentne callbackove.
-4. **Sistem za karte** — integracija s postojećim prodajnim sistemom prevoznika (ili FlixBus partner API za linije koje idu preko njih) umjesto upita; tek tada stvarna raspoloživost sjedišta.
-5. **Produkcija** — Vercel; `@upstash/ratelimit` umjesto rate limita u memoriji; Resend s domenom biss-tours.ba (SPF/DKIM); `NEXT_PUBLIC_DEMO_DATA=false`; Google Search Console + nova sitemap; analitika tek uz pristanak (banner je spreman).
+- Set `NEXT_PUBLIC_DEMO_DATA=false`.
+- Configure Resend with the agency's domain.
+- Replace the in-memory rate limiter with a shared store (e.g. Upstash).
+- Load analytics only after cookie consent.
