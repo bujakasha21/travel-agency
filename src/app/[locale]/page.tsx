@@ -55,15 +55,27 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <TravelAgencyLd locale={locale} />
       {/* Pretraga odmah ispod headera: crvena traka kao na Biss autobusima */}
       <section aria-labelledby="hero-title" className="bg-biss-600 text-white">
-        <div className="container-page pt-6 pb-8 sm:pt-8 lg:pt-10 lg:pb-10">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-x-8 gap-y-1.5 sm:mb-5">
+        <div className="container-page grid pt-6 pb-8 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-x-10 lg:pt-10 lg:pb-10">
+          <div className="mb-4 flex flex-col justify-end gap-1.5 sm:mb-5">
             <h1 id="hero-title" className="max-w-3xl text-[1.75rem] leading-[1.02] text-white sm:text-4xl lg:text-5xl">
               {t("heroTitle")}
             </h1>
             <p className="font-mono text-xs tracking-wide text-white uppercase">{t("heroEyebrow")}</p>
           </div>
-          <SearchTabs places={places} months={facets.months} />
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-0 text-sm">
+          {/* Fotografija autobusa: na desktopu desno od naslova, donjom ivicom naslonjena na pretragu; na telefonu ispod pretrage.
+              TODO: potvrditi s Biss — zamijeniti fotografijom njihovog autobusa (s logom) */}
+          <figure className="relative order-last mt-6 aspect-[16/9] overflow-hidden rounded-md bg-biss-700 lg:order-none lg:-mb-11 lg:mt-0 lg:aspect-[16/8] lg:self-end lg:rounded-b-none">
+            <Image
+              src={img.busDusk.src}
+              alt={img.busDusk.alt[locale] ?? img.busDusk.alt.bs}
+              fill
+              priority
+              sizes="(min-width: 1024px) 32rem, 100vw"
+              className="object-cover object-[55%_60%]"
+            />
+          </figure>
+          <SearchTabs places={places} months={facets.months} className="lg:col-span-2" />
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-0 text-sm lg:col-span-2">
             <span className="w-full font-mono text-xs tracking-wide uppercase sm:w-auto">{t("quickRoutes")}</span>
             {quickRoutes.map(([from, to]) => (
               <Link
