@@ -118,7 +118,7 @@
   --border: #d9d1c2;
   --input: #b9b0a0;
   --ring: #1b2c52;
-  --radius: 0.625rem; /* 10px */
+  --radius: 0; /* oštre ivice (odluka 69); vratiti zaobljenje = npr. 0.625rem */
 }
 
 @layer base {

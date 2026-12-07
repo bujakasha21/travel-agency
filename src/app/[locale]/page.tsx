@@ -14,6 +14,7 @@ import { ReviewsStrip, Stars } from "@/components/home/reviews-strip";
 import { TripCard } from "@/components/trips/trip-card";
 import { DepartureBoard } from "@/components/home/departure-board";
 import { MonthCards } from "@/components/home/month-cards";
+import { AboutTeaser } from "@/components/home/about-teaser";
 import { NewsCard } from "@/components/shared/news-card";
 import { SectionHeading } from "@/components/shared/page-header";
 import { alternates } from "@/lib/seo";
@@ -64,22 +65,23 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             sizes="100vw"
             className="object-cover object-[8%_50%] lg:object-[center_92%]"
           />
-          {/* Overlay: tamnije gore (tekst preko neba) i dole (pretraga), sredina čista da se vidi autobus */}
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_21_48/0.72)_0%,rgb(10_21_48/0.35)_38%,rgb(10_21_48/0.05)_58%,rgb(10_21_48/0.9)_96%)] lg:bg-[linear-gradient(180deg,rgb(10_21_48/0.7)_0%,rgb(10_21_48/0.3)_34%,rgb(10_21_48/0)_55%,rgb(10_21_48/0.55)_100%)]" />
-          <div className="absolute inset-0 hidden bg-gradient-to-r from-navy-950/55 via-transparent to-transparent lg:block" />
+          {/* Overlay: blago tamnjenje cijele slike + tamnija sredina (slogan) i dno (pretraga) */}
+          <div className="absolute inset-0 bg-navy-950/30" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_42%,rgb(10_21_48/0.55),transparent_75%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgb(10_21_48/0.92)_100%)] lg:bg-[linear-gradient(180deg,transparent_60%,rgb(10_21_48/0.6)_100%)]" />
         </div>
 
-        <div className="container-page flex flex-col pt-8 pb-8 sm:pt-12 lg:min-h-[min(44rem,calc(100dvh-7rem))] lg:pt-16 lg:pb-12">
-          <p className="font-script text-[2.6rem] leading-none text-white drop-shadow-[0_2px_12px_rgb(0_0_0/0.45)] sm:text-6xl lg:text-7xl">
-            {t("slogan")}
-          </p>
-          <h1 id="hero-title" className="mt-3 max-w-2xl text-lg leading-snug font-bold text-white drop-shadow-[0_1px_8px_rgb(0_0_0/0.5)] sm:text-2xl lg:text-[1.75rem]">
-            {t("heroTitle")}
-          </h1>
-          <p className="mt-2 text-xs font-semibold tracking-[0.14em] text-white/90 uppercase">{t("heroEyebrow")}</p>
-
-          {/* Razmak kroz koji se vidi autobus */}
-          <div className="h-28 shrink-0 sm:h-40 lg:h-auto lg:min-h-24 lg:flex-1" aria-hidden="true" />
+        <div className="container-page flex flex-col pt-14 pb-8 sm:pt-16 lg:min-h-[min(44rem,calc(100dvh-7rem))] lg:pt-10 lg:pb-12">
+          {/* Slogan i naslov u sredini slike */}
+          <div className="mx-auto flex max-w-5xl flex-col items-center pb-16 text-center sm:pb-24 lg:flex-1 lg:justify-center lg:pb-10">
+            <p className="font-script text-[2.6rem] leading-none text-white drop-shadow-[0_2px_14px_rgb(0_0_0/0.55)] sm:text-6xl lg:text-8xl">
+              {t("slogan")}
+            </p>
+            <h1 id="hero-title" className="mt-4 text-lg leading-snug font-bold text-white drop-shadow-[0_1px_8px_rgb(0_0_0/0.6)] sm:text-2xl lg:text-[1.75rem]">
+              {t("heroTitle")}
+            </h1>
+            <p className="mt-2 text-xs font-semibold tracking-[0.14em] text-white/90 uppercase">{t("heroEyebrow")}</p>
+          </div>
 
           <SearchTabs places={places} months={facets.months} />
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-0 text-sm">
@@ -102,7 +104,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* Redovni polasci */}
       <section aria-labelledby="board" className="container-page pt-12 sm:pt-16">
-        <DepartureBoard id="board" title={t("popularLinesTitle")} text={t("popularLinesText")} lines={boardLines} />
+        <DepartureBoard
+          id="board"
+          title={t("popularLinesTitle")}
+          text={t("popularLinesText")}
+          lines={boardLines}
+          totalLines={lines.length}
+          countries={new Set(lines.flatMap((x) => x.countries)).size}
+        />
       </section>
 
       {/* Izdvojena putovanja */}
@@ -127,13 +136,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* Kalendar putovanja po mjesecima */}
-      <section aria-labelledby="by-month" className="container-page pb-12 sm:pb-16">
+      <section aria-labelledby="by-month" className="container-page pb-10 sm:pb-12">
         <SectionHeading id="by-month" eyebrow={t("byMonthEyebrow")} title={t("byMonthTitle")} text={t("byMonthText")} />
         <MonthCards months={facets.months} trips={trips} />
       </section>
 
       {/* Škole */}
-      <section aria-labelledby="schools" className="container-page py-12 sm:py-16">
+      <section aria-labelledby="schools" className="container-page pb-12 sm:pb-16">
         <div className="grid overflow-hidden rounded-lg bg-navy-900 text-white lg:grid-cols-2">
           <div className="relative min-h-56 lg:min-h-full">
             <Image src={img.groupHikers.src} alt={img.groupHikers.alt[locale] ?? img.groupHikers.alt.bs} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
@@ -155,6 +164,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
         </div>
       </section>
+
+      {/* O nama (kratko) */}
+      <AboutTeaser />
 
       {/* Recenzije */}
       <section aria-labelledby="reviews" className="bg-sand-100 py-12 sm:py-16">

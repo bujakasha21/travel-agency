@@ -19,7 +19,7 @@ export function PageHeader({
       <div className="container-page py-8 sm:py-10">
         <Breadcrumbs items={crumbs} locale={locale} />
         <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{title}</h1>
-        <span className="mt-4 block h-1 w-14 rounded-full bg-biss-600" aria-hidden="true" />
+        <span className="mt-4 block h-1 w-14 bg-biss-600" aria-hidden="true" />
         {intro && <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
         {children}
       </div>

@@ -216,18 +216,32 @@
     },
     "quickRoutes": "Popular:",
     "board": {
-      "time": "departs",
+      "time": "Departs",
       "route": "Route",
       "days": "Days",
       "price": "Fare",
       "allLines": "All lines",
-      "eyebrow": "Timetable"
+      "eyebrow": "Timetable",
+      "photoAlt": "Biss-Tours coach at a stop at night, passengers boarding",
+      "statLines": "regular lines",
+      "statCountries": "countries"
     },
     "slogan": "Journeys to remember",
     "byMonthEyebrow": "Travel calendar",
     "byMonthText": "Pick a month and see every departure — from Advent markets to summer getaways.",
     "byMonthCount": "{count, plural, one {# trip} other {# trips}}",
-    "byMonthMore": "More months:"
+    "byMonthMore": "More months:",
+    "aboutTeaser": {
+      "eyebrow": "About us",
+      "title": "A family company from Zenica, on the road since 1991.",
+      "text": "We started with one coach; today we run 40 coaches on lines across Bosnia and Herzegovina and Europe. Experienced drivers, well-kept coaches and offices in Sarajevo and Zenica that answer the phone and Viber.",
+      "years": "years on the road",
+      "buses": "coaches",
+      "offices": "offices",
+      "iso": "certified quality",
+      "cta": "More about us",
+      "photoAlt": "Biss-Tours coach fleet parked in a row"
+    }
   },
   "newsletter": {
     "title": "Be the first to hear about new trips",

@@ -28,7 +28,7 @@ export function ChatLauncher() {
           onPointerEnter={() => import("./chat-panel")}
           aria-label={t("open")}
           aria-haspopup="dialog"
-          className="fixed right-4 bottom-[calc(1rem+var(--sticky-bar,0px))] z-40 inline-flex h-14 items-center gap-2 rounded-full bg-navy-900 pr-5 pl-4 font-semibold text-white shadow-lift transition hover:bg-navy-800 print:hidden"
+          className="fixed right-4 bottom-[calc(1rem+var(--sticky-bar,0px))] z-40 inline-flex h-14 items-center gap-2 bg-navy-900 pr-5 pl-4 font-semibold text-white shadow-lift transition hover:bg-navy-800 print:hidden"
         >
           <MessageCircle className="size-6" aria-hidden="true" />
           <span className="max-sm:sr-only">{t("title")}</span>

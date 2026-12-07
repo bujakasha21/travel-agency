@@ -105,7 +105,7 @@ export function BookingWizard({ trip }: { trip: TripDTO }) {
                 onClick={() => n < step && setStep(n)}
                 className="flex w-full flex-col items-start gap-1.5 text-left disabled:cursor-default"
               >
-                <span className={cn("h-1.5 w-full rounded-full", n <= step ? "bg-biss-600" : "bg-navy-100")} />
+                <span className={cn("h-1.5 w-full", n <= step ? "bg-biss-600" : "bg-navy-100")} />
                 <span className={cn("flex items-center gap-1 text-xs font-semibold sm:text-sm", n === step ? "text-navy-900" : "text-muted-foreground")}>
                   {done && <Check className="size-3.5 text-ok-700" aria-hidden="true" />}
                   {label}

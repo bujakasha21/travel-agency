@@ -216,18 +216,32 @@
     },
     "quickRoutes": "Često traženo:",
     "board": {
-      "time": "polazak",
+      "time": "Polazak",
       "route": "Relacija",
       "days": "Dani",
       "price": "Cijena",
       "allLines": "Sve linije",
-      "eyebrow": "Red vožnje"
+      "eyebrow": "Red vožnje",
+      "photoAlt": "Biss-Tours autobus noću na stanici, putnici ulaze",
+      "statLines": "redovnih linija",
+      "statCountries": "zemalja"
     },
     "slogan": "Putovanja koja se pamte",
     "byMonthEyebrow": "Kalendar putovanja",
     "byMonthText": "Izaberite mjesec i pogledajte sve polaske — od adventskih sajmova do ljetnih izleta.",
     "byMonthCount": "{count, plural, one {# putovanje} few {# putovanja} other {# putovanja}}",
-    "byMonthMore": "Još mjeseci:"
+    "byMonthMore": "Još mjeseci:",
+    "aboutTeaser": {
+      "eyebrow": "O nama",
+      "title": "Porodična firma iz Zenice, na putu od 1991.",
+      "text": "Počeli smo s jednim autobusom, a danas vozimo 40 autobusa na linijama kroz BiH i Evropu. Vozači s iskustvom, provjereni autobusi i poslovnice u Sarajevu i Zenici, gdje se javljamo na telefon i Viber.",
+      "years": "godina na putu",
+      "buses": "autobusa",
+      "offices": "poslovnice",
+      "iso": "certificiran kvalitet",
+      "cta": "Više o nama",
+      "photoAlt": "Flota Biss-Tours autobusa parkirana u nizu"
+    }
   },
   "newsletter": {
     "title": "Prve informacije o novim putovanjima",
