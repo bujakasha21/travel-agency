@@ -67,13 +67,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           />
           {/* Overlay: blago tamnjenje cijele slike + tamnija sredina (slogan) i dno (pretraga) */}
           <div className="absolute inset-0 bg-navy-950/30" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_42%,rgb(10_21_48/0.55),transparent_75%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_20%_58%,rgb(10_21_48/0.6),transparent_75%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgb(10_21_48/0.92)_100%)] lg:bg-[linear-gradient(180deg,transparent_60%,rgb(10_21_48/0.6)_100%)]" />
         </div>
 
         <div className="container-page flex flex-col pt-14 pb-8 sm:pt-16 lg:min-h-[min(44rem,calc(100dvh-7rem))] lg:pt-10 lg:pb-12">
           {/* Slogan i naslov u sredini slike */}
-          <div className="mx-auto flex max-w-5xl flex-col items-center pb-16 text-center sm:pb-24 lg:flex-1 lg:justify-center lg:pb-10">
+          <div className="flex max-w-3xl flex-col items-start pb-16 text-left sm:pb-24 lg:flex-1 lg:justify-center lg:pt-24 lg:pb-8">
             <p className="font-script text-[2.6rem] leading-none text-white drop-shadow-[0_2px_14px_rgb(0_0_0/0.55)] sm:text-6xl lg:text-8xl">
               {t("slogan")}
             </p>

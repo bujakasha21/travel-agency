@@ -21,7 +21,7 @@ export function TripCard({ trip, priority = false, className }: { trip: TripDTO;
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-lg bg-card ring-1 ring-border transition-colors hover:ring-navy-900",
+        "kos-card group relative flex flex-col overflow-hidden rounded-lg bg-card ring-1 ring-border transition-colors hover:ring-navy-900",
         className,
       )}
     >

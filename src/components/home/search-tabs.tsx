@@ -51,7 +51,7 @@ export function SearchTabs({ places, months, className }: { places: string[]; mo
             onClick={() => setTab(key)}
             className={cn(
               "inline-flex min-h-11 items-center gap-2 rounded-t-md px-4 text-sm font-semibold transition-colors",
-              tab === key ? "bg-white text-navy-900" : "text-white hover:bg-white/10",
+              tab === key ? "bg-navy-900 text-white" : "bg-white text-navy-900 hover:bg-sand-100",
             )}
           >
             <Icon className="size-4" aria-hidden="true" />

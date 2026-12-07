@@ -47,7 +47,7 @@ export function MonthCards({ months, trips }: { months: number[]; trips: TripDTO
             <Link
               href={`/putovanja?mjesec=${m}`}
               className={cn(
-                "group relative isolate flex h-full min-h-64 flex-col justify-end overflow-hidden rounded-2xl p-5 text-white",
+                "kos-card group relative isolate flex h-full min-h-64 flex-col justify-end overflow-hidden rounded-2xl p-5 text-white",
                 i === 0 && "lg:min-h-[33rem] lg:p-7",
               )}
             >
@@ -82,7 +82,7 @@ export function MonthCards({ months, trips }: { months: number[]; trips: TripDTO
               </span>
               <span className="mt-2 line-clamp-1 text-sm text-white/90">{places.join(" · ")}</span>
               {min !== null && (
-                <span className="mt-3 inline-flex w-fit items-baseline gap-1 bg-biss-600 px-3 py-1 text-sm font-semibold">
+                <span className="kos mt-3 inline-flex w-fit items-baseline gap-1 bg-biss-600 px-3 py-1 text-sm font-semibold">
                   {tc("from")} <Price km={min} className="font-heading font-extrabold tabular" />
                 </span>
               )}

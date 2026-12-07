@@ -16,7 +16,7 @@ import { Toaster } from "@/components/ui/sonner";
 
 // Work Sans za tekst, Montserrat za naslove, Kaushan Script samo za slogan "Putovanja koja se pamte"
 const workSans = Work_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-work", display: "swap" });
-const montserrat = Montserrat({ subsets: ["latin", "latin-ext"], variable: "--font-montserrat", weight: ["600", "700", "800"], display: "swap" });
+const montserrat = Montserrat({ subsets: ["latin", "latin-ext"], variable: "--font-montserrat", weight: ["600", "700", "800"], style: ["normal", "italic"], display: "swap" });
 const script = Kaushan_Script({ subsets: ["latin", "latin-ext"], variable: "--font-kaushan", weight: "400", display: "swap" });
 
 export function generateStaticParams() {
@@ -46,7 +46,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations({ locale, namespace: "common" });
 
   return (
-    <html lang={locale} className={`${workSans.variable} ${montserrat.variable} ${script.variable}`}>
+    <html lang={locale} className={`${workSans.variable} ${montserrat.variable} ${script.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Probne varijante oblika (odluka 73): ?stil=oblo | ?stil=koso | ?stil=ostro, pamti se po tabu (sessionStorage) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var s=new URLSearchParams(location.search).get("stil");if(s)sessionStorage.setItem("stil",s);s=sessionStorage.getItem("stil");if(s&&s!=="ostro")document.documentElement.dataset.stil=s}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <CurrencyProvider>
