@@ -33,7 +33,7 @@ export function AboutTeaser() {
             ))}
           </dl>
 
-          <Link href="/o-nama" className="kos mt-8 inline-flex min-h-12 items-center gap-2 bg-navy-900 px-6 font-semibold text-white transition-colors hover:bg-navy-800">
+          <Link href="/o-nama" className="mt-8 inline-flex min-h-12 items-center gap-2 bg-navy-900 px-6 font-semibold text-white transition-colors hover:bg-navy-800">
             {t("cta")} <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>

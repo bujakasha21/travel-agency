@@ -118,7 +118,7 @@
   --border: #d9d1c2;
   --input: #b9b0a0;
   --ring: #1b2c52;
-  --radius: 0; /* oštre ivice (odluka 69); vratiti zaobljenje = npr. 0.625rem */
+  --radius: 0; /* oštre ivice (odluke 69, 74) */
 }
 
 @layer base {
@@ -222,28 +222,3 @@
   font-family: var(--font-sans);
 }
 
-/* ---- Probne varijante oblika (odluka 73), bira se s ?stil= po tabu ---- */
-[data-stil="oblo"] {
-  --radius: 0.625rem;
-}
-[data-stil="koso"] {
-  --kos: 10px;
-}
-[data-stil="koso"] :is(.kos, [data-slot="button"], [role="tab"], form[role="search"] button[type="submit"]) {
-  clip-path: polygon(var(--kos) 0, 100% 0, calc(100% - var(--kos)) 100%, 0 100%);
-}
-[data-stil="koso"] :is([role="tab"], .kos.min-h-12) {
-  padding-inline: calc(var(--kos) + 1.25rem);
-}
-[data-stil="koso"] .kos.h-6 {
-  --kos: 5px;
-}
-[data-stil="koso"] .kos-card {
-  clip-path: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
-}
-[data-stil="koso"] :is(h1, h2) {
-  font-style: italic;
-}
-[data-stil="koso"] .eyebrow {
-  font-style: italic;
-}

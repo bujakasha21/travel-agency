@@ -55,7 +55,7 @@ export function DepartureBoard({
         </dl>
         <Link
           href="/linije"
-          className="kos mt-6 inline-flex min-h-12 items-center justify-center gap-2 bg-biss-600 px-6 font-semibold text-white transition-colors hover:bg-biss-700"
+          className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 bg-biss-600 px-6 font-semibold text-white transition-colors hover:bg-biss-700"
         >
           {t("allLines")} <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
@@ -94,7 +94,7 @@ export function DepartureBoard({
                       <span
                         key={d}
                         className={cn(
-                          "kos inline-flex h-6 w-7 items-center justify-center text-[0.65rem] font-bold uppercase",
+                          "inline-flex h-6 w-7 items-center justify-center text-[0.65rem] font-bold uppercase",
                           days.includes(d) ? "bg-navy-900 text-white" : "bg-sand-100 text-navy-600/45",
                         )}
                       >
@@ -109,7 +109,7 @@ export function DepartureBoard({
                     <Price km={line.prices.oneWay} className="font-heading text-lg font-extrabold tabular whitespace-nowrap text-navy-900" />
                   </span>
 
-                  <span className="kos hidden size-10 items-center justify-center bg-navy-900 text-white transition-colors group-hover:bg-biss-600 sm:inline-flex">
+                  <span className="hidden size-10 items-center justify-center bg-navy-900 text-white transition-colors group-hover:bg-biss-600 sm:inline-flex">
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </span>
                 </Link>

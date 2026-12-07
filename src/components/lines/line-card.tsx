@@ -45,7 +45,7 @@ export function LineCard({ line, match, date, returnDate, passengers, compact = 
   const href = `/linije/${line.slug}?${query}`;
 
   return (
-    <article className="kos-card group relative grid grid-cols-[minmax(0,1fr)_auto] rounded-lg bg-card ring-1 ring-border transition-colors hover:ring-navy-900">
+    <article className="group relative grid grid-cols-[minmax(0,1fr)_auto] rounded-lg bg-card ring-1 ring-border transition-colors hover:ring-navy-900">
       <div className="flex min-w-0 flex-col p-4 sm:p-5">
         <div className="flex items-center gap-2">
           <p className="flex items-center gap-1 text-base" aria-label={tl("countries")}>
